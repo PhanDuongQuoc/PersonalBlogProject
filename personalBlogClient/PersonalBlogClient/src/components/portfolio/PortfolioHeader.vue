@@ -65,7 +65,7 @@
       full-height
       class="portfolio-mobile-drawer-dialog"
     >
-      <aside class="mobile-drawer" @click.stop @mousedown.stop @touchstart.stop>
+      <div class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
         <div class="mobile-drawer-top">
           <router-link class="mobile-brand" to="/home" @click="mobileMenuOpen = false">
             <img
@@ -95,7 +95,7 @@
             :key="item.key"
             :href="item.target"
             :class="{ active: isItemActive(item) }"
-            @click.stop.prevent="handleNavClick(item)"
+            @click.prevent="handleNavClick(item)"
           >
             <q-icon :name="item.icon" size="16px" class="nav-ico" />
             <span>{{ item.label }}</span>
@@ -176,14 +176,14 @@
             </button>
           </div>
 
-          <a class="drawer-resume" href="#contact" @click.stop.prevent="scrollToContact">
+          <a class="drawer-resume" href="#contact" @click.prevent="scrollToContact">
             <q-icon name="fa-regular fa-envelope" size="14px" />
             <span>{{ text.sayHello }}</span>
           </a>
 
           <p class="drawer-copyright">© {{ currentYear }} {{ sidebarProfile.name || 'Phan Dương Quốc' }}</p>
         </div>
-      </aside>
+      </div>
     </q-dialog>
   </header>
 </template>
@@ -434,13 +434,16 @@ onBeforeUnmount(() => {
 
 /* Mobile & iPad Drawer */
 .mobile-drawer {
+  pointer-events: all;
   background: var(--bg-surface);
   border-right: 1px solid var(--border-hairline);
+  border-radius: 0 !important;
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  max-height: 100vh;
+  height: 100%;
+  min-height: 100dvh;
+  max-height: 100dvh;
   overflow-y: auto;
   padding: 22px 18px 20px;
   width: min(84vw, 320px);
