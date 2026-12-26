@@ -46,7 +46,7 @@
 
     <!-- 2. Loading State -->
     <div v-if="loading && !settings" class="page-loading-box">
-      <q-spinner-tail color="pink-7" size="36px" />
+      <q-spinner-tail color="primary" size="36px" />
       <span class="loading-text">Đang tải cấu hình hệ thống...</span>
     </div>
 
@@ -212,7 +212,7 @@ onMounted(() => {
       font-weight: 700;
       color: var(--text-secondary, #475569);
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -220,15 +220,15 @@ onMounted(() => {
       transition: all 0.2s ease;
 
       &:hover {
-        border-color: var(--border-subtle, #cbd5e1);
-        background: var(--bg-surface-high, #f8fafc);
-        color: var(--text-primary, #0b1326);
+        border-color: var(--border-subtle, #d8d3c6);
+        background: var(--bg-surface-high, #f6f4ef);
+        color: var(--text-primary, #1f2421);
       }
 
       &.active {
-        background: rgba(223, 38, 106, 0.12);
-        border-color: rgba(223, 38, 106, 0.25);
-        color: #df266a;
+        background: rgba(39, 65, 53, 0.12);
+        border-color: rgba(39, 65, 53, 0.25);
+        color: #274135;
       }
     }
   }
@@ -251,14 +251,14 @@ onMounted(() => {
       align-items: center;
       gap: 8px;
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       color: var(--text-secondary, #475569);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        border-color: #df266a;
-        color: #df266a;
-        background: rgba(223, 38, 106, 0.12);
+        border-color: #274135;
+        color: #274135;
+        background: rgba(39, 65, 53, 0.12);
       }
     }
 
@@ -273,16 +273,16 @@ onMounted(() => {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #df266a;
+      background: #274135;
       border: none;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(223, 38, 106, 0.25);
+      box-shadow: 0 4px 14px rgba(39, 65, 53, 0.25);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: #be185d;
+        background: #1d3329;
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(223, 38, 106, 0.35);
+        box-shadow: 0 6px 18px rgba(39, 65, 53, 0.35);
       }
 
       &:disabled {
@@ -358,7 +358,7 @@ onMounted(() => {
   .btn-floating-save {
     height: 38px;
     padding: 0 20px;
-    background: #df266a;
+    background: #274135;
     color: #ffffff;
     border: none;
     border-radius: 9px;
@@ -370,12 +370,12 @@ onMounted(() => {
     align-items: center;
     gap: 8px;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(223, 38, 106, 0.3);
+    box-shadow: 0 4px 12px rgba(39, 65, 53, 0.3);
 
     &:hover:not(:disabled) {
-      background: #be185d;
+      background: #1d3329;
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(223, 38, 106, 0.4);
+      box-shadow: 0 6px 16px rgba(39, 65, 53, 0.4);
     }
 
     &:disabled {

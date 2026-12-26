@@ -71,7 +71,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
       categories,
       crosshair: {
         width: 1,
-        color: "#cbd5e1",
+        color: "#d8d3c6",
         dashStyle: "Dash"
       }
     },
@@ -108,7 +108,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
         type: "spline",
         name: "Tổng email / tin nhắn nhận",
         data: totalMessages,
-        color: "#df266a" // Rose Brand Color
+        color: "#274135" // Rose Brand Color
       },
       {
         type: "spline",

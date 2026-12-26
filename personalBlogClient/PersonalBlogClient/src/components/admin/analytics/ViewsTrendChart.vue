@@ -69,7 +69,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
       categories,
       crosshair: {
         width: 1,
-        color: "#cbd5e1",
+        color: "#d8d3c6",
         dashStyle: "Dash"
       }
     },
@@ -116,7 +116,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
         type: "areaspline",
         name: "Lượt xem (Views)",
         data: viewsSeries,
-        color: "#df266a"
+        color: "#274135"
       },
       {
         type: "areaspline",

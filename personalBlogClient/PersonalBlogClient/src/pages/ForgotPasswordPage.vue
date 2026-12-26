@@ -1,15 +1,11 @@
 <template>
   <q-page class="forgot-page">
     <div class="forgot-wrapper">
-      <!-- Glow effect behind the card -->
-      <div class="card-glow-backdrop" aria-hidden="true"></div>
-
-      <!-- Main Card -->
+      <!-- Main Editorial Card -->
       <div class="forgot-card">
-        <!-- Status Badge -->
         <div class="card-top-badge">
           <span class="badge-dot"></span>
-          <span class="badge-text">ACCOUNT RECOVERY</span>
+          <span class="badge-text">Khôi phục tài khoản</span>
         </div>
 
         <!-- ========================================== -->
@@ -338,88 +334,74 @@ async function handleResetPassword() {
 .forgot-wrapper {
   position: relative;
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   margin: auto;
 }
 
-/* Subtle Glow Backdrop */
-.card-glow-backdrop {
-  position: absolute;
-  inset: -8px;
-  background: radial-gradient(circle, rgba(223, 38, 106, 0.15) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 80%);
-  border-radius: 24px;
-  filter: blur(16px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Main Card */
+/* Main Editorial Card */
 .forgot-card {
   position: relative;
   z-index: 2;
-  background: var(--bg-surface, #0b1326);
-  border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
-  border-radius: 18px;
-  padding: 28px 28px 24px 28px;
-  box-shadow: var(--shadow-card, 0 20px 45px rgba(0, 0, 0, 0.5));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  padding: 32px 30px 26px;
+  box-shadow: var(--shadow-card);
 }
 
 /* Top Status Badge */
 .card-top-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   padding: 4px 12px;
-  border-radius: 9999px;
-  background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-  border: 1px solid rgba(223, 38, 106, 0.25);
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary-container);
   margin-bottom: 14px;
 
   .badge-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #df266a;
-    box-shadow: 0 0 6px rgba(223, 38, 106, 0.6);
+    background: var(--accent-sage);
   }
 
   .badge-text {
-    font-family: var(--font-mono, monospace);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #df266a;
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent-sage);
   }
 }
 
 /* Card Header */
 .card-header {
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 
   .forgot-title {
-    font-family: var(--font-headline, sans-serif);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--text-primary, #dae2fd);
-    margin: 0 0 4px 0;
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0 0 6px;
     line-height: 1.2;
   }
 
   .forgot-subtitle {
-    font-family: var(--font-body, sans-serif);
-    font-size: 13px;
-    color: var(--text-secondary, #94a3b8);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
     margin: 0;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 }
 
 /* Dev OTP Hint Box */
 .dev-otp-box {
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  border-radius: 10px;
+  background: var(--accent-primary-container);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
   padding: 10px 14px;
   margin-bottom: 14px;
   display: flex;
@@ -430,20 +412,21 @@ async function handleResetPassword() {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #34d399;
+    color: var(--accent-sage);
   }
 
   .otp-code-highlight {
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.12em;
-    color: #6ee7b7;
-    background: rgba(16, 185, 129, 0.2);
-    padding: 2px 8px;
-    border-radius: 6px;
+    color: var(--accent-primary);
+    background: var(--bg-surface);
+    padding: 3px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-hairline);
   }
 }
 
@@ -452,17 +435,17 @@ async function handleResetPassword() {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #fca5a5;
-  font-size: 12.5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(197, 59, 59, 0.1);
+  border: 1px solid rgba(197, 59, 59, 0.28);
+  color: #b91c1c;
+  font-size: 0.82rem;
   font-weight: 500;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 
   .error-icon {
-    color: #ef4444;
+    color: #c53b3b;
     flex-shrink: 0;
   }
 }
@@ -471,32 +454,31 @@ async function handleResetPassword() {
 .forgot-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 
   .form-label {
-    font-family: var(--font-headline, sans-serif);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text-primary, #dae2fd);
-    letter-spacing: -0.01em;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-primary);
   }
 }
 
 /* Custom Quasar Input */
 :deep(.custom-input) {
   .q-field__control {
-    background: var(--bg-surface-container, #131b2e) !important;
-    border-radius: 9px !important;
-    border: 1px solid var(--border-subtle, rgba(248, 250, 252, 0.12)) !important;
+    background: var(--bg-canvas) !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-subtle) !important;
     height: 44px !important;
     min-height: 44px !important;
-    transition: all 0.2s ease;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
   }
 
   .q-field__control:before,
@@ -505,103 +487,76 @@ async function handleResetPassword() {
   }
 
   &.q-field--focused .q-field__control {
-    border-color: #df266a !important;
-    box-shadow: 0 0 0 3px var(--accent-primary-container, rgba(223, 38, 106, 0.18)) !important;
-    background: var(--bg-surface-high, #171f33) !important;
+    border-color: var(--accent-primary) !important;
+    box-shadow: 0 0 0 3px var(--accent-primary-container) !important;
+    background: var(--bg-surface) !important;
   }
 
   .q-field__native,
   input {
-    color: var(--text-primary, #dae2fd) !important;
-    font-size: 13.5px !important;
-    font-family: var(--font-body, sans-serif);
+    color: var(--text-primary) !important;
+    font-size: 0.9rem !important;
+    font-family: var(--font-body);
     font-weight: 500;
 
     &::placeholder {
-      color: var(--text-muted, #64748b) !important;
+      color: var(--text-muted) !important;
     }
-
-    &:-webkit-autofill,
-    &:-webkit-autofill:hover, 
-    &:-webkit-autofill:focus, 
-    &:-webkit-autofill:active {
-      -webkit-box-shadow: 0 0 0 1000px var(--bg-surface-container, #131b2e) inset !important;
-      -webkit-text-fill-color: var(--text-primary, #dae2fd) !important;
-      caret-color: var(--text-primary, #dae2fd) !important;
-      transition: background-color 5000s ease-in-out 0s !important;
-    }
-  }
-
-  &.q-field--focused input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 1000px var(--bg-surface-high, #171f33) inset !important;
-    -webkit-text-fill-color: var(--text-primary, #dae2fd) !important;
   }
 
   .input-icon {
-    color: var(--text-muted, #64748b);
-    font-size: 20px;
-    transition: color 0.2s ease;
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: color 0.18s ease;
   }
 
   &.q-field--focused .input-icon {
-    color: #df266a;
+    color: var(--accent-sage);
   }
 
   .q-field__bottom {
-    padding: 3px 2px 0 2px !important;
-    font-size: 11px !important;
-    color: #ef4444 !important;
+    padding: 3px 2px 0 !important;
+    font-size: 11.5px !important;
+    color: #c53b3b !important;
     font-weight: 500;
   }
 }
 
 .toggle-pwd-btn {
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
 
   &:hover {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 }
 
 /* Submit Button */
 .form-action {
-  margin-top: 4px;
+  margin-top: 6px;
 
   .submit-btn {
     width: 100%;
     height: 44px;
-    border-radius: 9px;
-    background: linear-gradient(135deg, #df266a, #c01b55);
-    color: #ffffff;
-    font-family: var(--font-headline, sans-serif);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    border-radius: var(--radius-pill);
+    background: var(--accent-primary);
+    color: var(--accent-on-primary);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
     border: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 4px 12px rgba(223, 38, 106, 0.35);
-
-    .btn-arrow {
-      transition: transform 0.2s ease;
-    }
+    transition: background-color 0.18s ease;
 
     &:hover:not(:disabled) {
-      background: linear-gradient(135deg, #f43f7e, #df266a);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(223, 38, 106, 0.5);
-
-      .btn-arrow {
-        transform: translateX(4px);
-      }
+      background: var(--accent-primary-hover);
     }
 
     &:disabled {
-      opacity: 0.7;
+      opacity: 0.65;
       cursor: not-allowed;
     }
   }
@@ -609,23 +564,22 @@ async function handleResetPassword() {
 
 /* Back Link */
 .card-back-link {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
 
   .back-link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12.5px;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--text-muted, #64748b);
+    color: var(--text-secondary);
     text-decoration: none;
     cursor: pointer;
-    transition: color 0.2s ease;
 
     &:hover {
-      color: var(--accent-primary, #df266a);
+      color: var(--accent-primary);
     }
   }
 }

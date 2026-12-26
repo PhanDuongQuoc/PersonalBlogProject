@@ -2,7 +2,7 @@
   <q-page class="admin-profile-page">
     <!-- 0. Page Loading State -->
     <div v-if="loading" class="page-loading-box">
-      <q-spinner-tail color="pink-7" size="48px" />
+      <q-spinner-tail color="primary" size="48px" />
       <span class="loading-text">Đang tải thông tin tác giả...</span>
     </div>
 
@@ -393,7 +393,7 @@ onMounted(() => {
 /* 1. Hero Profile Card */
 .profile-hero-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 16px;
   padding: 24px 28px;
   display: flex;
@@ -414,8 +414,8 @@ onMounted(() => {
       height: 72px;
       border-radius: 50%;
       overflow: hidden;
-      background: #fdf2f6;
-      border: 2px solid #fce7f3;
+      background: #e7ede8;
+      border: 2px solid #e7ede8;
       flex-shrink: 0;
 
       .hero-avatar-img {
@@ -433,7 +433,7 @@ onMounted(() => {
         font-family: var(--font-headline, sans-serif);
         font-size: 26px;
         font-weight: 800;
-        color: #df266a;
+        color: #274135;
       }
     }
 
@@ -452,7 +452,7 @@ onMounted(() => {
           font-family: var(--font-headline, sans-serif);
           font-size: 22px;
           font-weight: 800;
-          color: var(--text-primary, #0b1326);
+          color: var(--text-primary, #1f2421);
           margin: 0;
           line-height: 1.2;
         }
@@ -461,9 +461,9 @@ onMounted(() => {
           font-family: var(--font-mono, monospace);
           font-size: 10.5px;
           font-weight: 700;
-          color: #df266a;
-          background: rgba(223, 38, 106, 0.12);
-          border: 1px solid rgba(223, 38, 106, 0.25);
+          color: #274135;
+          background: rgba(39, 65, 53, 0.12);
+          border: 1px solid rgba(39, 65, 53, 0.25);
           padding: 3px 8px;
           border-radius: 6px;
           display: inline-flex;
@@ -480,7 +480,7 @@ onMounted(() => {
         flex-wrap: wrap;
 
         .meta-dot {
-          color: var(--border-subtle, #cbd5e1);
+          color: var(--border-subtle, #d8d3c6);
         }
       }
     }
@@ -493,7 +493,7 @@ onMounted(() => {
 
     .btn-preview-public {
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       color: var(--text-secondary, #475569);
       font-family: var(--font-headline, sans-serif);
       font-size: 13px;
@@ -507,14 +507,14 @@ onMounted(() => {
       transition: all 0.2s ease;
 
       &:hover {
-        background: var(--bg-surface-high, #f1f5f9);
-        color: var(--text-primary, #0b1326);
-        border-color: var(--border-subtle, #cbd5e1);
+        background: var(--bg-surface-high, #f1efe8);
+        color: var(--text-primary, #1f2421);
+        border-color: var(--border-subtle, #d8d3c6);
       }
     }
 
     .btn-save-primary {
-      background: #df266a;
+      background: #274135;
       color: #ffffff;
       font-family: var(--font-headline, sans-serif);
       font-size: 13.5px;
@@ -526,13 +526,13 @@ onMounted(() => {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(223, 38, 106, 0.28);
+      box-shadow: 0 4px 14px rgba(39, 65, 53, 0.28);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: #be185d;
+        background: #1d3329;
         transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(223, 38, 106, 0.35);
+        box-shadow: 0 6px 18px rgba(39, 65, 53, 0.35);
       }
 
       &:disabled {
@@ -564,14 +564,14 @@ onMounted(() => {
 /* 3. Editorial Cards */
 .editorial-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
 
   .card-header {
-    background: var(--bg-surface-lowest, #f8fafc);
-    border-bottom: 1px solid var(--border-hairline, #e2e8f0);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border-bottom: 1px solid var(--border-hairline, #e7e3d9);
     padding: 12px 20px;
     font-family: var(--font-mono, monospace);
     font-size: 11px;
@@ -583,7 +583,7 @@ onMounted(() => {
     gap: 8px;
 
     .header-icon {
-      color: #df266a;
+      color: #274135;
     }
   }
 
@@ -635,22 +635,22 @@ onMounted(() => {
 .input-custom-field {
   width: 100%;
   background: var(--bg-surface-lowest, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 10px;
   padding: 10px 14px;
   font-family: var(--font-headline, sans-serif);
   font-size: 13.5px;
-  color: var(--text-primary, #0b1326);
+  color: var(--text-primary, #1f2421);
   outline: none;
   transition: all 0.2s ease;
 
   &:focus:not(:disabled) {
-    border-color: #df266a;
-    box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+    border-color: #274135;
+    box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
   }
 
   &:disabled {
-    background: var(--bg-surface-high, #f8fafc);
+    background: var(--bg-surface-high, #f6f4ef);
     color: var(--text-muted, #94a3b8);
     cursor: not-allowed;
   }
@@ -664,20 +664,20 @@ onMounted(() => {
 .textarea-custom-field {
   width: 100%;
   background: var(--bg-surface-lowest, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 10px;
   padding: 12px 14px;
   font-family: var(--font-body, sans-serif);
   font-size: 13.5px;
   line-height: 1.55;
-  color: var(--text-primary, #0b1326);
+  color: var(--text-primary, #1f2421);
   outline: none;
   resize: vertical;
   transition: all 0.2s ease;
 
   &:focus {
-    border-color: #df266a;
-    box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+    border-color: #274135;
+    box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
   }
 
   &.font-story {
@@ -699,9 +699,9 @@ onMounted(() => {
     height: 100px;
     border-radius: 50%;
     overflow: hidden;
-    background: var(--bg-surface-low, #f1f5f9);
-    border: 3px solid rgba(223, 38, 106, 0.25);
-    box-shadow: 0 4px 12px rgba(223, 38, 106, 0.15);
+    background: var(--bg-surface-low, #f1efe8);
+    border: 3px solid rgba(39, 65, 53, 0.25);
+    box-shadow: 0 4px 12px rgba(39, 65, 53, 0.15);
 
     .preview-circle-img {
       width: 100%;
@@ -715,7 +715,7 @@ onMounted(() => {
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted, #cbd5e1);
+      color: var(--text-muted, #d8d3c6);
     }
   }
 

@@ -46,7 +46,7 @@
           </div>
           <q-toggle
             v-model="model.showReadingTime"
-            color="pink-7"
+            color="primary"
             dense
             @click.stop
           />
@@ -63,7 +63,7 @@
           </div>
           <q-toggle
             v-model="model.showPublicViewCount"
-            color="pink-7"
+            color="primary"
             dense
             @click.stop
           />
@@ -80,7 +80,7 @@
           </div>
           <q-toggle
             v-model="model.showRelatedPosts"
-            color="pink-7"
+            color="primary"
             dense
             @click.stop
           />
@@ -97,7 +97,7 @@
           </div>
           <q-toggle
             v-model="model.showAuthorBioInPosts"
-            color="pink-7"
+            color="primary"
             dense
             @click.stop
           />
@@ -116,7 +116,7 @@ const model = defineModel<ReadingSettings>({ required: true });
 <style scoped lang="scss">
 .settings-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
@@ -124,7 +124,7 @@ const model = defineModel<ReadingSettings>({ required: true });
 
   &:hover {
     box-shadow: 0 8px 26px rgba(11, 19, 38, 0.06);
-    border-color: var(--border-subtle, #cbd5e1);
+    border-color: var(--border-subtle, #d8d3c6);
   }
 }
 
@@ -160,7 +160,7 @@ const model = defineModel<ReadingSettings>({ required: true });
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       margin: 0 0 2px;
     }
 
@@ -176,9 +176,9 @@ const model = defineModel<ReadingSettings>({ required: true });
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    background: var(--bg-surface-lowest, #f8fafc);
+    background: var(--bg-surface-lowest, #f6f4ef);
     color: var(--text-secondary, #475569);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     padding: 3px 8px;
     border-radius: 6px;
   }
@@ -209,8 +209,8 @@ const model = defineModel<ReadingSettings>({ required: true });
 
     .num-choice-btn {
       padding: 8px 16px;
-      background: var(--bg-surface-lowest, #f8fafc);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      background: var(--bg-surface-lowest, #f6f4ef);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       border-radius: 8px;
       font-family: var(--font-headline, sans-serif);
       font-size: 12.5px;
@@ -220,14 +220,14 @@ const model = defineModel<ReadingSettings>({ required: true });
       transition: all 0.2s ease;
 
       &:hover {
-        border-color: var(--border-subtle, #cbd5e1);
-        background: var(--bg-surface-low, #f1f5f9);
+        border-color: var(--border-subtle, #d8d3c6);
+        background: var(--bg-surface-low, #f1efe8);
       }
 
       &.active {
-        background: rgba(223, 38, 106, 0.12);
-        border-color: #df266a;
-        color: #df266a;
+        background: rgba(39, 65, 53, 0.12);
+        border-color: #274135;
+        color: #274135;
       }
     }
   }
@@ -237,7 +237,7 @@ const model = defineModel<ReadingSettings>({ required: true });
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border-top: 1px solid var(--border-hairline, #f1f5f9);
+  border-top: 1px solid var(--border-hairline, #f1efe8);
   padding-top: 14px;
 
   .toggle-row {
@@ -246,15 +246,15 @@ const model = defineModel<ReadingSettings>({ required: true });
     justify-content: space-between;
     gap: 16px;
     padding: 12px 14px;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #f1f5f9);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #f1efe8);
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
       background: var(--bg-surface-low, #ffffff);
-      border-color: var(--border-subtle, #cbd5e1);
+      border-color: var(--border-subtle, #d8d3c6);
     }
 
     .toggle-info {
@@ -264,7 +264,7 @@ const model = defineModel<ReadingSettings>({ required: true });
         font-family: var(--font-headline, sans-serif);
         font-size: 13.5px;
         font-weight: 700;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         margin-bottom: 2px;
       }
 

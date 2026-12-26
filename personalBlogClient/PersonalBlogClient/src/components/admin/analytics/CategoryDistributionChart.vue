@@ -94,7 +94,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
         colorByPoint: true,
         colors: [
           "#f97316", // Amber Orange (like screenshot)
-          "#df266a", // Rose
+          "#274135", // Rose
           "#4f46e5", // Indigo
           "#10b981", // Emerald
           "#06b6d4", // Cyan

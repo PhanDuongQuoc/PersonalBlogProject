@@ -282,7 +282,7 @@ async function handleSubmit() {
 <style scoped lang="scss">
 .security-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
@@ -292,7 +292,7 @@ async function handleSubmit() {
 
   &:hover {
     box-shadow: 0 8px 26px rgba(11, 19, 38, 0.06);
-    border-color: var(--border-subtle, #cbd5e1);
+    border-color: var(--border-subtle, #d8d3c6);
   }
 }
 
@@ -318,9 +318,9 @@ async function handleSubmit() {
       flex-shrink: 0;
 
       &.icon-rose {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
+        border: 1px solid rgba(39, 65, 53, 0.25);
       }
     }
 
@@ -328,7 +328,7 @@ async function handleSubmit() {
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       margin: 0 0 2px;
     }
 
@@ -344,9 +344,9 @@ async function handleSubmit() {
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    background: var(--bg-surface-lowest, #f8fafc);
+    background: var(--bg-surface-lowest, #f6f4ef);
     color: var(--text-secondary, #475569);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     padding: 3px 8px;
     border-radius: 6px;
   }
@@ -374,7 +374,7 @@ async function handleSubmit() {
     gap: 4px;
 
     .required-star {
-      color: #df266a;
+      color: #274135;
     }
   }
 
@@ -382,15 +382,15 @@ async function handleSubmit() {
     position: relative;
     display: flex;
     align-items: center;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 9px;
     transition: all 0.2s ease;
 
     &:focus-within {
       background: var(--bg-surface-low, #ffffff);
-      border-color: #df266a;
-      box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+      border-color: #274135;
+      box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
     }
 
     .input-leading-icon {
@@ -409,7 +409,7 @@ async function handleSubmit() {
       padding: 0 38px 0 36px;
       font-family: var(--font-body, sans-serif);
       font-size: 13.5px;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       outline: none;
 
       &::placeholder {
@@ -441,7 +441,7 @@ async function handleSubmit() {
       transition: color 0.2s ease;
 
       &:hover {
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
       }
     }
   }
@@ -465,9 +465,9 @@ async function handleSubmit() {
 .strength-meter-box {
   margin-top: 8px;
   padding: 10px 12px;
-  background: var(--bg-surface-lowest, #f8fafc);
+  background: var(--bg-surface-lowest, #f6f4ef);
   border-radius: 8px;
-  border: 1px solid var(--border-hairline, #f1f5f9);
+  border: 1px solid var(--border-hairline, #f1efe8);
 
   .strength-header {
     display: flex;
@@ -492,7 +492,7 @@ async function handleSubmit() {
 
   .strength-bar-track {
     height: 5px;
-    background: var(--border-hairline, #e2e8f0);
+    background: var(--border-hairline, #e7e3d9);
     border-radius: 9999px;
     overflow: hidden;
 
@@ -545,7 +545,7 @@ async function handleSubmit() {
   .btn-save-password {
     height: 42px;
     padding: 0 20px;
-    background: #df266a;
+    background: #274135;
     color: #ffffff;
     border: none;
     border-radius: 10px;
@@ -556,13 +556,13 @@ async function handleSubmit() {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 14px rgba(223, 38, 106, 0.25);
+    box-shadow: 0 4px 14px rgba(39, 65, 53, 0.25);
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-      background: #be185d;
+      background: #1d3329;
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(223, 38, 106, 0.35);
+      box-shadow: 0 6px 18px rgba(39, 65, 53, 0.35);
     }
 
     &:disabled {
@@ -577,7 +577,7 @@ async function handleSubmit() {
     height: 42px;
     padding: 0 16px;
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     color: var(--text-secondary, #475569);
     border-radius: 10px;
     font-family: var(--font-headline, sans-serif);
@@ -587,9 +587,9 @@ async function handleSubmit() {
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-      border-color: var(--border-subtle, #cbd5e1);
-      background: var(--bg-surface-lowest, #f8fafc);
-      color: var(--text-primary, #0b1326);
+      border-color: var(--border-subtle, #d8d3c6);
+      background: var(--bg-surface-lowest, #f6f4ef);
+      color: var(--text-primary, #1f2421);
     }
   }
 }

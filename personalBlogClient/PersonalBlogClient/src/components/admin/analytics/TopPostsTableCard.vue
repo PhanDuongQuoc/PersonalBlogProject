@@ -15,7 +15,7 @@
     </header>
 
     <div v-if="loading" class="table-loading">
-      <q-spinner-tail color="pink-7" size="28px" />
+      <q-spinner-tail color="primary" size="28px" />
       <span>Đang tải danh sách...</span>
     </div>
 
@@ -87,7 +87,7 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .top-posts-table-card {
-  background: var(--bg-surface, #0b1326);
+  background: var(--bg-surface, #1f2421);
   border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
   border-radius: 16px;
   box-shadow: var(--shadow-card, 0 4px 20px rgba(0, 0, 0, 0.3));
@@ -142,7 +142,7 @@ onMounted(() => {
     font-family: var(--font-headline, sans-serif);
     font-size: 12px;
     font-weight: 700;
-    color: var(--accent-primary, #df266a);
+    color: var(--accent-primary, #274135);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -150,7 +150,7 @@ onMounted(() => {
     transition: all 0.2s ease;
 
     &:hover {
-      color: var(--accent-primary-hover, #f43f7e);
+      color: var(--accent-primary-hover, #1d3329);
       transform: translateX(2px);
     }
   }
@@ -169,13 +169,13 @@ onMounted(() => {
   gap: 12px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: var(--bg-surface-container, #131b2e);
+  background: var(--bg-surface-container, #1c2420);
   border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
   transition: all 0.2s ease;
 
   &:hover {
-    background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-    border-color: var(--accent-primary, #df266a);
+    background: var(--accent-primary-container, rgba(39, 65, 53, 0.12));
+    border-color: var(--accent-primary, #274135);
   }
 
   .rank-badge {
@@ -193,7 +193,7 @@ onMounted(() => {
     color: var(--text-primary, #dae2fd);
 
     &.rank-1 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
-    &.rank-2 { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    &.rank-2 { background: rgba(148, 163, 184, 0.2); color: #d8d3c6; border: 1px solid rgba(148, 163, 184, 0.35); }
     &.rank-3 { background: rgba(234, 88, 12, 0.2); color: #fb923c; border: 1px solid rgba(234, 88, 12, 0.35); }
   }
 
@@ -214,7 +214,7 @@ onMounted(() => {
       margin-bottom: 3px;
 
       &:hover {
-        color: var(--accent-primary, #df266a);
+        color: var(--accent-primary, #274135);
       }
     }
 

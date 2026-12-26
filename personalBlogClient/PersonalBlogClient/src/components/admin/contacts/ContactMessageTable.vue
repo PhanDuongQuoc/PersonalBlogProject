@@ -16,7 +16,7 @@
           <!-- Loading State -->
           <tr v-if="loading">
             <td colspan="5" class="empty-state-cell">
-              <q-spinner-tail color="pink-7" size="36px" />
+              <q-spinner-tail color="primary" size="36px" />
               <div class="empty-text">Đang tải danh sách tin nhắn liên hệ...</div>
             </td>
           </tr>
@@ -138,7 +138,7 @@
           :model-value="pageIndex"
           :max="totalPages"
           :max-pages="5"
-          color="pink-7"
+          color="primary"
           size="13px"
           direction-links
           boundary-links
@@ -180,7 +180,7 @@ function getInitials(name: string): string {
 }
 
 function getAvatarColor(name: string): string {
-  const colors = ["#df266a", "#4f46e5", "#059669", "#d97706", "#0284c7", "#7c3aed"];
+  const colors = ["#274135", "#4f46e5", "#059669", "#d97706", "#0284c7", "#355246"];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -255,7 +255,7 @@ function formatTimeAgo(dateStr?: string | null): string {
 <style scoped lang="scss">
 .contact-table-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 14px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
   overflow: hidden;
@@ -271,8 +271,8 @@ function formatTimeAgo(dateStr?: string | null): string {
   text-align: left;
 
   thead tr {
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
+    background: #f6f4ef;
+    border-bottom: 1px solid #e7e3d9;
 
     th {
       padding: 12px 16px;
@@ -287,23 +287,23 @@ function formatTimeAgo(dateStr?: string | null): string {
   }
 
   tbody tr.table-data-row {
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1efe8;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-      background: #fdf2f6;
+      background: #e7ede8;
     }
 
     &.row-unread {
       background: #fffdfd;
       .sender-name span {
         font-weight: 800;
-        color: #0b1326;
+        color: #1f2421;
       }
       .subject-title {
         font-weight: 800;
-        color: #0b1326;
+        color: #1f2421;
       }
     }
 
@@ -321,7 +321,7 @@ function formatTimeAgo(dateStr?: string | null): string {
 
 @keyframes highlightGlow {
   0% {
-    background: #fce7f3;
+    background: #e7ede8;
   }
   100% {
     background: #ffffff;
@@ -363,7 +363,7 @@ function formatTimeAgo(dateStr?: string | null): string {
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #df266a;
+        background: #274135;
       }
     }
 
@@ -407,15 +407,15 @@ function formatTimeAgo(dateStr?: string | null): string {
   white-space: nowrap;
 
   &.badge-unread {
-    background: #fdf2f6;
-    color: #df266a;
-    border: 1px solid #fce7f3;
+    background: #e7ede8;
+    color: #274135;
+    border: 1px solid #e7ede8;
   }
 
   &.badge-read {
-    background: #f1f5f9;
+    background: #f1efe8;
     color: #475569;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
   }
 
   &.badge-replied {
@@ -425,9 +425,9 @@ function formatTimeAgo(dateStr?: string | null): string {
   }
 
   &.badge-archived {
-    background: #f8fafc;
+    background: #f6f4ef;
     color: #94a3b8;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
   }
 }
 
@@ -454,7 +454,7 @@ function formatTimeAgo(dateStr?: string | null): string {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
     background: #ffffff;
     color: #64748b;
     display: inline-flex;
@@ -474,9 +474,9 @@ function formatTimeAgo(dateStr?: string | null): string {
     }
 
     &.btn-reply:hover {
-      background: #fdf2f6;
-      border-color: #fce7f3;
-      color: #df266a;
+      background: #e7ede8;
+      border-color: #e7ede8;
+      color: #274135;
     }
 
     &.btn-delete:hover {
@@ -497,7 +497,7 @@ function formatTimeAgo(dateStr?: string | null): string {
     height: 54px;
     margin: 0 auto 12px;
     border-radius: 14px;
-    background: #f8fafc;
+    background: #f6f4ef;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -526,8 +526,8 @@ function formatTimeAgo(dateStr?: string | null): string {
 /* Pagination Footer */
 .table-pagination-footer {
   padding: 12px 16px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border-top: 1px solid #e7e3d9;
   display: flex;
   align-items: center;
   justify-content: space-between;

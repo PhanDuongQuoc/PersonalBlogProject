@@ -70,7 +70,7 @@ const chartOptions = computed<Highcharts.Options>(() => {
       categories,
       crosshair: {
         width: 1,
-        color: "#cbd5e1",
+        color: "#d8d3c6",
         dashStyle: "Dash"
       }
     },
