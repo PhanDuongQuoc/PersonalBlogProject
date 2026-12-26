@@ -137,9 +137,10 @@ onMounted(async () => {
 }
 
 .portfolio-content {
-  margin: 0 auto;
-  max-width: 1360px;
-  padding: 0 32px;
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(22px, 3.6vw, 52px);
+  box-sizing: border-box;
 }
 
 .about-page-header {

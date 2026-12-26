@@ -590,9 +590,10 @@ const submitComment = async () => {
 
 .post-page-container {
   background: transparent;
-  margin: 0 auto;
-  max-width: 1180px;
-  padding: 40px 32px 90px;
+  width: 100%;
+  max-width: none;
+  padding: 36px clamp(22px, 3.6vw, 52px) 84px;
+  box-sizing: border-box;
 }
 
 // 1. Editorial Navigation Bar

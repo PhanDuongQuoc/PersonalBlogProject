@@ -24,7 +24,10 @@
         <h1 class="hero-name">{{ profile.name }}</h1>
 
         <p class="hero-slogan">
-          <span class="role-italic">{{ heroText.role }}</span>
+          <span class="role-typewriter">
+            <span class="role-italic">{{ displayedRole }}</span>
+            <span class="typewriter-cursor" aria-hidden="true">|</span>
+          </span>
           <span v-if="profile.role" class="slogan-sep">|</span>
           <span v-if="profile.role" class="role-sub">{{ profile.role }}</span>
         </p>
@@ -107,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { PublicLandingResponse } from '@/types/public-landing';
 import profilePortraitCutout from '@/assets/portfolio/profile-portrait-cutout-clean.png';
 import { usePortfolioLocale } from '@/composables/usePortfolioLocale';
@@ -120,6 +123,32 @@ const heroText = computed(() =>
     ? { greeting: 'Xin chào, mình là', role: props.profile.jobTitle || 'Fullstack Web Developer' }
     : { greeting: "Hello, I'm", role: props.profile.jobTitle || 'Fullstack Web Developer' }
 );
+
+const displayedRole = ref('');
+let typeTimer: number | undefined;
+
+const playTypewriter = () => {
+  window.clearInterval(typeTimer);
+  displayedRole.value = '';
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    displayedRole.value = heroText.value.role;
+    return;
+  }
+
+  let index = 0;
+  typeTimer = window.setInterval(() => {
+    index += 1;
+    displayedRole.value = heroText.value.role.slice(0, index);
+    if (index >= heroText.value.role.length) {
+      window.clearInterval(typeTimer);
+    }
+  }, 95);
+};
+
+onMounted(playTypewriter);
+onBeforeUnmount(() => window.clearInterval(typeTimer));
+watch(() => heroText.value.role, playTypewriter);
 </script>
 
 <style scoped lang="scss">
@@ -232,7 +261,13 @@ const heroText = computed(() =>
   gap: 10px;
   font-size: clamp(1.15rem, 2.1vw, 1.48rem);
   line-height: 1.32;
+  min-height: 1.32em;
   margin: 0 0 14px;
+}
+
+.role-typewriter {
+  display: inline-flex;
+  align-items: baseline;
 }
 
 .role-italic {
@@ -240,6 +275,28 @@ const heroText = computed(() =>
   font-style: italic;
   font-weight: 600;
   color: var(--accent-sage);
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--accent-sage);
+  animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+  }
 }
 
 .slogan-sep {

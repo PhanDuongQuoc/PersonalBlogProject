@@ -393,9 +393,9 @@ onMounted(() => {
 }
 
 .portfolio-content {
-  margin: 0 auto;
-  max-width: 1360px;
-  padding: 40px 32px 80px;
+  width: 100%;
+  max-width: none;
+  padding: 36px clamp(22px, 3.6vw, 52px) 72px;
   box-sizing: border-box;
 }
 
