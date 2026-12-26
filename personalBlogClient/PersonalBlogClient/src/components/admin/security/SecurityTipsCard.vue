@@ -62,7 +62,7 @@
 <style scoped lang="scss">
 .security-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
@@ -72,7 +72,7 @@
 
   &:hover {
     box-shadow: 0 8px 26px rgba(11, 19, 38, 0.06);
-    border-color: var(--border-subtle, #cbd5e1);
+    border-color: var(--border-subtle, #d8d3c6);
   }
 }
 
@@ -108,7 +108,7 @@
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       margin: 0 0 2px;
     }
 
@@ -132,14 +132,14 @@
     align-items: flex-start;
     gap: 12px;
     padding: 12px 14px;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #f1f5f9);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #f1efe8);
     border-radius: 10px;
     transition: all 0.2s ease;
 
     &:hover {
-      background: var(--bg-surface-low, #fdf2f6);
-      border-color: var(--border-subtle, #fce7f3);
+      background: var(--bg-surface-low, #e7ede8);
+      border-color: var(--border-subtle, #e7ede8);
     }
 
     .tip-icon-dot {
@@ -153,7 +153,7 @@
       margin-top: 1px;
 
       &.icon-emerald { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-      &.icon-rose { background: rgba(223, 38, 106, 0.15); color: #df266a; }
+      &.icon-rose { background: rgba(39, 65, 53, 0.15); color: #274135; }
       &.icon-indigo { background: rgba(79, 70, 229, 0.15); color: #6366f1; }
     }
 
@@ -164,7 +164,7 @@
         font-family: var(--font-headline, sans-serif);
         font-size: 13.5px;
         font-weight: 700;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         margin-bottom: 2px;
       }
 

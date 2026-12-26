@@ -89,7 +89,7 @@
           <!-- Welcome Screen (When no conversation yet) -->
           <div v-if="messages.length === 0" class="welcome-card">
             <div class="welcome-icon-box">
-              <q-icon name="fa-solid fa-wand-magic-sparkles" size="24px" class="text-rose" />
+              <q-icon name="fa-solid fa-wand-magic-sparkles" size="24px" class="text-primary" />
             </div>
             <h4 class="welcome-title">Xin chào Admin! 🚀</h4>
             <p class="welcome-desc">
@@ -192,7 +192,7 @@
           <!-- Follow-up suggestions after model response -->
           <div v-if="!isTyping && followUpSuggestions.length > 0 && messages.length > 0" class="followups-container">
             <div class="followup-header">
-              <q-icon name="fa-solid fa-wand-magic-sparkles" size="11px" class="text-rose q-mr-xs" />
+              <q-icon name="fa-solid fa-wand-magic-sparkles" size="11px" class="text-primary q-mr-xs" />
               <span class="followup-label">Đề xuất tác vụ tiếp theo:</span>
             </div>
             <div class="followup-chips">
@@ -588,12 +588,12 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
   const chartType = (opt.chart?.type || (opt.series && opt.series[0] ? (opt.series[0] as any).type : "") || "areaspline").toLowerCase();
 
   // Process series to ensure palette colors and types
-  const palette = ["#df266a", "#4f46e5", "#06b6d4", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#3b82f6"];
+  const palette = ["#274135", "#4f46e5", "#06b6d4", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#3b82f6"];
   const sanitizedSeries = (opt.series || []).map((s: any, idx: number) => {
     let sColor = s.color || palette[idx % palette.length];
     const sName = (s.name || "").toLowerCase();
     if (sName.includes("lượt xem") || sName.includes("view")) {
-      sColor = "#df266a"; // Rose
+      sColor = "#274135"; // Rose
     } else if (sName.includes("độc giả") || sName.includes("reader") || sName.includes("người đọc")) {
       sColor = "#4f46e5"; // Indigo
     }
@@ -633,7 +633,7 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
       },
       crosshair: {
         width: 1,
-        color: "#cbd5e1",
+        color: "#d8d3c6",
         dashStyle: "Dash"
       },
       ...(opt.xAxis || {})
@@ -659,7 +659,7 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
     tooltip: {
       shared: true,
       useHTML: true,
-      backgroundColor: "#0b1326",
+      backgroundColor: "#1f2421",
       borderColor: "rgba(248, 250, 252, 0.15)",
       borderRadius: 10,
       shadow: {
@@ -674,11 +674,11 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
         fontSize: "12px",
         fontFamily: "var(--font-body, 'Plus Jakarta Sans', sans-serif)"
       },
-      headerFormat: '<div style="font-weight:700;margin-bottom:4px;color:#f8fafc;font-size:12px;">{point.key}</div>',
+      headerFormat: '<div style="font-weight:700;margin-bottom:4px;color:#f6f4ef;font-size:12px;">{point.key}</div>',
       pointFormat:
         '<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:2px;">' +
         '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background-color:{series.color}"></span>' +
-        '<span style="color:#cbd5e1">{series.name}:</span> <b style="color:#ffffff">{point.y:,.0f}</b>' +
+        '<span style="color:#d8d3c6">{series.name}:</span> <b style="color:#ffffff">{point.y:,.0f}</b>' +
         '</div>',
       ...(opt.tooltip || {})
     },
@@ -720,7 +720,7 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
         colorByPoint: Boolean(opt.series && opt.series.length === 1),
         colors: [
           "#f97316",
-          "#df266a",
+          "#274135",
           "#4f46e5",
           "#10b981",
           "#06b6d4",
@@ -735,7 +735,7 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
       pie: {
         innerSize: "62%",
         borderWidth: 2,
-        borderColor: "#0b1326",
+        borderColor: "#1f2421",
         allowPointSelect: true,
         cursor: "pointer",
         dataLabels: {
@@ -758,7 +758,7 @@ function getSanitizedChartOptions(opt: Highcharts.Options): Highcharts.Options {
         fontSize: "12px"
       },
       itemHoverStyle: {
-        color: "#df266a"
+        color: "#274135"
       },
       ...(opt.legend || {})
     },
@@ -845,10 +845,10 @@ function renderMarkdown(raw: string): string {
   right: 4px;
   width: 270px;
   background: var(--bg-surface, #0f172a);
-  border: 1px solid rgba(223, 38, 106, 0.4);
+  border: 1px solid rgba(39, 65, 53, 0.4);
   border-radius: 18px 18px 4px 18px;
   padding: 14px 16px 12px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 16px rgba(223, 38, 106, 0.2);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 16px rgba(39, 65, 53, 0.2);
   cursor: pointer;
   z-index: 10000;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -856,16 +856,16 @@ function renderMarkdown(raw: string): string {
 
   &:hover {
     transform: translateY(-3px) scale(1.02);
-    border-color: #df266a;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(223, 38, 106, 0.35);
+    border-color: #274135;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(39, 65, 53, 0.35);
 
     .action-arrow {
       transform: translateX(4px);
-      color: #df266a;
+      color: #274135;
     }
 
     .action-hint {
-      color: #df266a;
+      color: #274135;
     }
   }
 
@@ -886,8 +886,8 @@ function renderMarkdown(raw: string): string {
     transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(223, 38, 106, 0.25);
-      color: #df266a;
+      background: rgba(39, 65, 53, 0.25);
+      color: #274135;
     }
   }
 
@@ -911,14 +911,14 @@ function renderMarkdown(raw: string): string {
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #df266a;
+        color: #274135;
       }
     }
 
     .greeting-text {
       font-size: 12.5px;
       line-height: 1.45;
-      color: var(--text-primary, #f8fafc);
+      color: var(--text-primary, #f6f4ef);
       margin: 0;
       font-weight: 500;
     }
@@ -989,7 +989,7 @@ function renderMarkdown(raw: string): string {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #df266a 0%, #9333ea 50%, #6366f1 100%);
+  background: linear-gradient(135deg, #274135 0%, #4a6b5d 50%, #6366f1 100%);
   border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
   display: flex;
@@ -997,7 +997,7 @@ function renderMarkdown(raw: string): string {
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(223, 38, 106, 0.4), 0 0 20px rgba(147, 51, 234, 0.3);
+  box-shadow: 0 10px 25px rgba(39, 65, 53, 0.4), 0 0 20px rgba(147, 51, 234, 0.3);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: visible;
 
@@ -1006,7 +1006,7 @@ function renderMarkdown(raw: string): string {
     position: absolute;
     inset: -3px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #df266a, #9333ea, #6366f1);
+    background: linear-gradient(135deg, #274135, #4a6b5d, #6366f1);
     opacity: 0.45;
     filter: blur(8px);
     z-index: -1;
@@ -1016,7 +1016,7 @@ function renderMarkdown(raw: string): string {
 
   &:hover {
     transform: translateY(-4px) scale(1.08);
-    box-shadow: 0 16px 36px rgba(223, 38, 106, 0.55), 0 0 30px rgba(147, 51, 234, 0.5);
+    box-shadow: 0 16px 36px rgba(39, 65, 53, 0.55), 0 0 30px rgba(147, 51, 234, 0.5);
 
     &::before {
       opacity: 0.85;
@@ -1183,12 +1183,12 @@ function renderMarkdown(raw: string): string {
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #df266a 0%, #9333ea 100%);
+      background: linear-gradient(135deg, #274135 0%, #4a6b5d 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(223, 38, 106, 0.3);
+      box-shadow: 0 4px 12px rgba(39, 65, 53, 0.3);
 
       .online-indicator {
         position: absolute;
@@ -1214,7 +1214,7 @@ function renderMarkdown(raw: string): string {
         .bot-name {
           font-size: 14px;
           font-weight: 700;
-          color: var(--text-primary, #f8fafc);
+          color: var(--text-primary, #f6f4ef);
           margin: 0;
           line-height: 1.2;
         }
@@ -1224,7 +1224,7 @@ function renderMarkdown(raw: string): string {
           font-weight: 800;
           padding: 1px 5px;
           border-radius: 4px;
-          background: linear-gradient(135deg, #df266a, #9333ea);
+          background: linear-gradient(135deg, #274135, #4a6b5d);
           color: #ffffff;
           letter-spacing: 0.5px;
         }
@@ -1268,7 +1268,7 @@ function renderMarkdown(raw: string): string {
 
       &:hover {
         background: rgba(255, 255, 255, 0.08);
-        color: var(--text-primary, #f8fafc);
+        color: var(--text-primary, #f6f4ef);
       }
 
       &.btn-close:hover {
@@ -1302,7 +1302,7 @@ function renderMarkdown(raw: string): string {
 /* Welcome Card */
 .welcome-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(223, 38, 106, 0.3);
+  border: 1px dashed rgba(39, 65, 53, 0.3);
   border-radius: 14px;
   padding: 16px;
   text-align: center;
@@ -1313,7 +1313,7 @@ function renderMarkdown(raw: string): string {
     height: 44px;
     margin: 0 auto 10px;
     border-radius: 12px;
-    background: rgba(223, 38, 106, 0.15);
+    background: rgba(39, 65, 53, 0.15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1322,7 +1322,7 @@ function renderMarkdown(raw: string): string {
   .welcome-title {
     font-size: 15px;
     font-weight: 700;
-    color: var(--text-primary, #f8fafc);
+    color: var(--text-primary, #f6f4ef);
     margin: 0 0 6px;
   }
 
@@ -1336,7 +1336,7 @@ function renderMarkdown(raw: string): string {
   .quick-prompts-title {
     font-size: 11.5px;
     font-weight: 600;
-    color: var(--text-primary, #f8fafc);
+    color: var(--text-primary, #f6f4ef);
     text-align: left;
     margin-bottom: 8px;
     display: flex;
@@ -1356,7 +1356,7 @@ function renderMarkdown(raw: string): string {
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-primary, #f8fafc);
+      color: var(--text-primary, #f6f4ef);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1370,8 +1370,8 @@ function renderMarkdown(raw: string): string {
       }
 
       &:hover {
-        background: rgba(223, 38, 106, 0.15);
-        border-color: rgba(223, 38, 106, 0.35);
+        background: rgba(39, 65, 53, 0.15);
+        border-color: rgba(39, 65, 53, 0.35);
         color: #f43f5e;
 
         .chip-arrow {
@@ -1393,7 +1393,7 @@ function renderMarkdown(raw: string): string {
     width: 26px;
     height: 26px;
     border-radius: 8px;
-    background: linear-gradient(135deg, #df266a, #9333ea);
+    background: linear-gradient(135deg, #274135, #4a6b5d);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1440,7 +1440,7 @@ function renderMarkdown(raw: string): string {
     }
 
     .msg-bubble {
-      background: linear-gradient(135deg, #df266a 0%, #be185d 100%);
+      background: linear-gradient(135deg, #274135 0%, #1d3329 100%);
       color: #ffffff;
       border-bottom-right-radius: 4px;
     }
@@ -1455,7 +1455,7 @@ function renderMarkdown(raw: string): string {
     .msg-bubble {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-primary, #f8fafc);
+      color: var(--text-primary, #f6f4ef);
       border-bottom-left-radius: 4px;
 
       &.msg-error {
@@ -1483,7 +1483,7 @@ function renderMarkdown(raw: string): string {
       transition: all 0.2s ease;
 
       &:hover {
-        background: rgba(223, 38, 106, 0.3);
+        background: rgba(39, 65, 53, 0.3);
         color: #ffffff;
       }
     }
@@ -1497,7 +1497,7 @@ function renderMarkdown(raw: string): string {
 /* Chat Chart Card - Identical to Analytics Page */
 .chat-chart-card {
   width: 100%;
-  background: var(--bg-surface, #0b1326);
+  background: var(--bg-surface, #1f2421);
   border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
   border-radius: 16px;
   box-shadow: var(--shadow-card, 0 4px 20px rgba(0, 0, 0, 0.3));
@@ -1510,7 +1510,7 @@ function renderMarkdown(raw: string): string {
 
   &:hover {
     box-shadow: var(--shadow-card-hover, 0 8px 26px rgba(0, 0, 0, 0.45));
-    border-color: rgba(223, 38, 106, 0.35);
+    border-color: rgba(39, 65, 53, 0.35);
   }
 
   .chart-card-header {
@@ -1530,12 +1530,12 @@ function renderMarkdown(raw: string): string {
         width: 30px;
         height: 30px;
         border-radius: 8px;
-        background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-        color: var(--accent-primary, #df266a);
+        background: var(--accent-primary-container, rgba(39, 65, 53, 0.12));
+        color: var(--accent-primary, #274135);
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        border: 1px solid rgba(39, 65, 53, 0.25);
         flex-shrink: 0;
       }
 
@@ -1560,7 +1560,7 @@ function renderMarkdown(raw: string): string {
         font-weight: 600;
         padding: 4px 8px;
         border-radius: 6px;
-        background: var(--bg-surface-container, #131b2e);
+        background: var(--bg-surface-container, #1c2420);
         border: 1px solid var(--border-subtle, rgba(248, 250, 252, 0.12));
         color: var(--text-primary, #dae2fd);
       }
@@ -1625,7 +1625,7 @@ function renderMarkdown(raw: string): string {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #df266a;
+      background: #274135;
       animation: typingBounce 1.4s infinite ease-in-out both;
 
       &:nth-child(1) {
@@ -1681,15 +1681,15 @@ function renderMarkdown(raw: string): string {
       line-height: 1.35;
       padding: 6px 10px;
       border-radius: 8px;
-      background: rgba(223, 38, 106, 0.08);
-      border: 1px solid rgba(223, 38, 106, 0.25);
+      background: rgba(39, 65, 53, 0.08);
+      border: 1px solid rgba(39, 65, 53, 0.25);
       color: #f43f5e;
       cursor: pointer;
       transition: all 0.2s ease;
 
       &:hover {
-        background: rgba(223, 38, 106, 0.2);
-        border-color: #df266a;
+        background: rgba(39, 65, 53, 0.2);
+        border-color: #274135;
         transform: translateX(3px);
       }
     }
@@ -1714,8 +1714,8 @@ function renderMarkdown(raw: string): string {
     transition: all 0.2s ease;
 
     &:focus-within {
-      border-color: #df266a;
-      box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.2);
+      border-color: #274135;
+      box-shadow: 0 0 0 2px rgba(39, 65, 53, 0.2);
       background: rgba(255, 255, 255, 0.08);
     }
 
@@ -1724,7 +1724,7 @@ function renderMarkdown(raw: string): string {
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text-primary, #f8fafc);
+      color: var(--text-primary, #f6f4ef);
       font-size: 12.5px;
 
       &::placeholder {
@@ -1737,7 +1737,7 @@ function renderMarkdown(raw: string): string {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #df266a, #9333ea);
+      background: linear-gradient(135deg, #274135, #4a6b5d);
       border: none;
       color: #ffffff;
       display: flex;
@@ -1748,7 +1748,7 @@ function renderMarkdown(raw: string): string {
 
       &:hover:not(:disabled) {
         transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(223, 38, 106, 0.4);
+        box-shadow: 0 4px 12px rgba(39, 65, 53, 0.4);
       }
 
       &:disabled {
@@ -1837,7 +1837,7 @@ function renderMarkdown(raw: string): string {
       font-family: monospace;
       font-size: 11.5px;
       line-height: 1.45;
-      color: #e2e8f0;
+      color: #e7e3d9;
     }
   }
 }

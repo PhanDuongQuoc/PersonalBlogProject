@@ -34,7 +34,7 @@
             <q-avatar size="44px" class="author-avatar">
               <img v-if="post.author.avatarUrl" :src="post.author.avatarUrl" :alt="post.author.name" />
               <q-icon v-else name="fa-solid fa-user" size="20px" />
-              <q-badge floating color="teal" rounded class="verified-badge">
+              <q-badge floating color="primary" rounded class="verified-badge">
                 <q-icon name="fa-solid fa-check" size="9px" color="white" />
               </q-badge>
             </q-avatar>
@@ -53,7 +53,7 @@
               {{ isFollowing ? text.following : text.followBtn }}
             </q-btn>
             <router-link to="/about" class="dossier-link">
-              <span>Dossier #{{ post.author.id }}</span>
+              <span>{{ text.about }}</span>
             </router-link>
           </div>
         </div>
@@ -99,18 +99,10 @@
         <!-- Column 2: Center Main Reading Column -->
         <div class="reading-column">
           <!-- Featured Image Showcase -->
-          <div class="featured-media-block">
+          <div v-if="getThumbnailUrl(post.thumbnailUrl)" class="featured-media-block">
             <div class="media-frame">
-              <img v-if="getThumbnailUrl(post.thumbnailUrl)" :src="getThumbnailUrl(post.thumbnailUrl)!"
-                :alt="post.title" class="featured-image" />
-              <div v-else class="media-placeholder-gradient">
-                <q-icon name="fa-solid fa-image" size="56px" class="ph-icon" />
-              </div>
+              <img :src="getThumbnailUrl(post.thumbnailUrl)!" :alt="post.title" class="featured-image" />
             </div>
-            <p class="media-caption">
-              Fig. 1.0 — Architecture & technical breakdown for {{ post.title }}. System diagram and implementation
-              archive.
-            </p>
           </div>
 
 
@@ -193,7 +185,7 @@
 
                 <button type="submit" :disabled="isSubmittingComment || !commentForm.content.trim()"
                   class="composer-submit-btn">
-                  <q-spinner v-if="isSubmittingComment" size="16px" color="dark" />
+                  <q-spinner v-if="isSubmittingComment" size="16px" color="white" />
                   <q-icon v-else name="fa-solid fa-paper-plane" size="14px" />
                   <span>{{ isSubmittingComment ? text.postingComment : text.postCommentBtn }}</span>
                 </button>
@@ -238,10 +230,9 @@
                   post.author.bio }}
               </p>
               <div class="dossier-footer">
-                <span class="dossier-subscribers">{{ post.viewCount * 12 + 150 }} {{ text.readersCount }}</span>
+                <span class="dossier-subscribers">{{ post.viewCount }} {{ text.viewsCount }}</span>
                 <router-link to="/about" class="dossier-action-link">
                   <span>{{ text.viewDossier }}</span>
-                  <q-icon name="fa-solid fa-arrow-right" size="13px" />
                 </router-link>
               </div>
             </div>
@@ -278,7 +269,6 @@
               <div class="trending-list">
                 <router-link v-for="rel in post.relatedPosts" :key="rel.id" :to="`/posts/${rel.slug}`"
                   class="trending-item">
-                  <span class="trending-meta">ESSAY · 5 MIN</span>
                   <h5 class="trending-title">{{ rel.title }}</h5>
                   <div class="trending-author-row">
                     <span class="trending-date">{{ formatDate(rel.publishedAt) }}</span>
@@ -600,9 +590,10 @@ const submitComment = async () => {
 
 .post-page-container {
   background: transparent;
-  margin: 0 auto;
-  max-width: 1180px;
-  padding: 40px 32px 90px;
+  width: 100%;
+  max-width: none;
+  padding: 36px clamp(22px, 3.6vw, 52px) 84px;
+  box-sizing: border-box;
 }
 
 // 1. Editorial Navigation Bar
@@ -657,14 +648,13 @@ const submitComment = async () => {
 
 .category-pill {
   background: var(--accent-primary-container);
-  border: 1px solid rgba(223, 38, 106, 0.25);
-  border-radius: var(--radius-sm);
-  color: var(--accent-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
-  text-transform: uppercase;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  color: var(--accent-sage);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
 }
 
 .meta-dot {
@@ -675,18 +665,19 @@ const submitComment = async () => {
 .publish-date,
 .views-metric {
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 
 .editorial-title {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  margin: 0 0 18px;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  margin: 0 0 16px;
 }
 
 .editorial-lead {
@@ -761,15 +752,15 @@ const submitComment = async () => {
 }
 
 .follow-btn {
-  font-family: var(--font-headline);
+  font-family: var(--font-body);
   background: var(--accent-primary-container);
-  border: 1px solid rgba(223, 38, 106, 0.35);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
   color: var(--accent-primary);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   padding: 6px 16px;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 
   &:hover,
   &.is-following {
@@ -1177,7 +1168,7 @@ const submitComment = async () => {
   &:focus {
     border-color: var(--accent-primary);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.15);
+    box-shadow: 0 0 0 2px var(--accent-primary-container);
   }
 }
 
@@ -1199,7 +1190,7 @@ const submitComment = async () => {
 
   &:hover:not(:disabled) {
     background: var(--accent-primary-hover);
-    box-shadow: 0 4px 16px rgba(223, 38, 106, 0.35);
+    box-shadow: var(--shadow-card-hover);
     transform: translateY(-2px);
   }
 
@@ -1419,7 +1410,7 @@ const submitComment = async () => {
   &:focus {
     border-color: var(--accent-primary);
     outline: none;
-    box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.15);
+    box-shadow: 0 0 0 2px var(--accent-primary-container);
   }
 }
 

@@ -763,7 +763,7 @@ onMounted(() => {
 
   .stat-card {
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 14px;
     padding: 18px 20px;
     display: flex;
@@ -786,9 +786,9 @@ onMounted(() => {
       flex-shrink: 0;
 
       &.icon-rose {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
+        border: 1px solid rgba(39, 65, 53, 0.25);
       }
       &.icon-emerald {
         background: rgba(16, 185, 129, 0.12);
@@ -815,7 +815,7 @@ onMounted(() => {
         font-family: var(--font-headline, sans-serif);
         font-size: 22px;
         font-weight: 800;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         line-height: 1.2;
       }
 
@@ -836,7 +836,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 10px;
   padding: 3px;
   gap: 3px;
@@ -862,15 +862,15 @@ onMounted(() => {
     white-space: nowrap;
 
     &:hover {
-      color: var(--text-primary, #0b1326);
-      background: var(--bg-surface-high, #f8fafc);
+      color: var(--text-primary, #1f2421);
+      background: var(--bg-surface-high, #f6f4ef);
     }
 
     &.active {
-      background: #df266a;
+      background: #274135;
       color: #ffffff;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(223, 38, 106, 0.25);
+      box-shadow: 0 2px 8px rgba(39, 65, 53, 0.25);
     }
   }
 }
@@ -884,7 +884,7 @@ onMounted(() => {
 
 /* Button Styles */
 .btn-primary-rose {
-  background: #df266a;
+  background: #274135;
   color: #ffffff;
   font-family: var(--font-headline, sans-serif);
   font-size: 13.5px;
@@ -896,13 +896,13 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(223, 38, 106, 0.28);
+  box-shadow: 0 4px 14px rgba(39, 65, 53, 0.28);
   transition: all 0.2s ease;
 
   &:hover {
-    background: #be185d;
+    background: #1d3329;
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(223, 38, 106, 0.35);
+    box-shadow: 0 6px 18px rgba(39, 65, 53, 0.35);
   }
 }
 
@@ -911,7 +911,7 @@ onMounted(() => {
   height: 40px;
   border-radius: 10px;
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   color: var(--text-secondary, #64748b);
   display: flex;
   align-items: center;
@@ -920,8 +920,8 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    color: #df266a;
-    border-color: #df266a;
+    color: #274135;
+    border-color: #274135;
   }
 }
 
@@ -935,9 +935,9 @@ onMounted(() => {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(223, 38, 106, 0.12);
-    color: #df266a;
-    border: 1px solid rgba(223, 38, 106, 0.25);
+    background: rgba(39, 65, 53, 0.12);
+    color: #274135;
+    border: 1px solid rgba(39, 65, 53, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -947,7 +947,7 @@ onMounted(() => {
 
     :deep(.q-icon) {
       font-size: 15px;
-      color: #df266a;
+      color: #274135;
       line-height: 1;
     }
   }
@@ -956,7 +956,7 @@ onMounted(() => {
     font-family: var(--font-headline, sans-serif);
     font-size: 14px;
     font-weight: 700;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
     line-height: 1.3;
   }
 }
@@ -981,13 +981,13 @@ onMounted(() => {
   .progress-track {
     flex: 1;
     height: 7px;
-    background: var(--bg-surface-high, #e2e8f0);
+    background: var(--bg-surface-high, #e7e3d9);
     border-radius: 9999px;
     overflow: hidden;
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #df266a, #4f46e5);
+      background: linear-gradient(90deg, #274135, #4f46e5);
       border-radius: 9999px;
     }
   }
@@ -996,7 +996,7 @@ onMounted(() => {
     font-family: var(--font-mono, monospace);
     font-size: 12px;
     font-weight: 700;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
     min-width: 38px;
   }
 }
@@ -1006,7 +1006,7 @@ onMounted(() => {
   font-size: 11.5px;
   font-weight: 700;
   color: var(--text-muted, #64748b);
-  background: var(--bg-surface-high, #f1f5f9);
+  background: var(--bg-surface-high, #f1efe8);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -1021,7 +1021,7 @@ onMounted(() => {
     font-family: var(--font-headline, sans-serif);
     font-size: 14px;
     font-weight: 700;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
   }
 
   .company-sub {
@@ -1033,11 +1033,11 @@ onMounted(() => {
 
     .company-name {
       font-weight: 600;
-      color: #df266a;
+      color: #274135;
     }
 
     .meta-dot {
-      color: var(--border-subtle, #cbd5e1);
+      color: var(--border-subtle, #d8d3c6);
     }
   }
 }
@@ -1122,7 +1122,7 @@ onMounted(() => {
     font-family: var(--font-headline, sans-serif);
     font-size: 14px;
     font-weight: 700;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
   }
 
   .inst-sub {
@@ -1158,7 +1158,7 @@ onMounted(() => {
     height: 30px;
     border-radius: 8px;
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     color: var(--text-secondary, #64748b);
     display: inline-flex;
     align-items: center;
@@ -1167,9 +1167,9 @@ onMounted(() => {
     transition: all 0.15s ease;
 
     &.btn-edit:hover {
-      color: #df266a;
-      border-color: #df266a;
-      background: #fdf2f6;
+      color: #274135;
+      border-color: #274135;
+      background: #e7ede8;
     }
 
     &.btn-delete:hover {

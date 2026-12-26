@@ -69,7 +69,7 @@
             :disabled="clearingCache"
             @click="handleClearCache"
           >
-            <q-spinner-tail v-if="clearingCache" size="14px" color="pink-7" />
+            <q-spinner-tail v-if="clearingCache" size="14px" color="primary" />
             <q-icon v-else name="fa-solid fa-rotate" size="12px" />
             <span>{{ clearingCache ? 'Đang xóa...' : 'Xóa Cache' }}</span>
           </button>
@@ -156,7 +156,7 @@ function formatDate(dateStr?: string | null): string {
 <style scoped lang="scss">
 .settings-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
@@ -164,7 +164,7 @@ function formatDate(dateStr?: string | null): string {
 
   &:hover {
     box-shadow: 0 8px 26px rgba(11, 19, 38, 0.06);
-    border-color: var(--border-subtle, #cbd5e1);
+    border-color: var(--border-subtle, #d8d3c6);
   }
 }
 
@@ -191,7 +191,7 @@ function formatDate(dateStr?: string | null): string {
 
       &.icon-purple {
         background: rgba(124, 58, 237, 0.12);
-        color: #7c3aed;
+        color: #355246;
         border: 1px solid rgba(124, 58, 237, 0.25);
       }
     }
@@ -200,7 +200,7 @@ function formatDate(dateStr?: string | null): string {
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       margin: 0 0 2px;
     }
 
@@ -216,9 +216,9 @@ function formatDate(dateStr?: string | null): string {
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    background: var(--bg-surface-lowest, #f8fafc);
+    background: var(--bg-surface-lowest, #f6f4ef);
     color: var(--text-secondary, #475569);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     padding: 3px 8px;
     border-radius: 6px;
   }
@@ -231,8 +231,8 @@ function formatDate(dateStr?: string | null): string {
 }
 
 .maintenance-toggle-box {
-  background: var(--bg-surface-lowest, #f8fafc);
-  border: 1px solid var(--border-hairline, #f1f5f9);
+  background: var(--bg-surface-lowest, #f6f4ef);
+  border: 1px solid var(--border-hairline, #f1efe8);
   border-radius: 12px;
   padding: 14px 16px;
   transition: all 0.2s ease;
@@ -256,7 +256,7 @@ function formatDate(dateStr?: string | null): string {
         font-family: var(--font-headline, sans-serif);
         font-size: 13.5px;
         font-weight: 700;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         margin-bottom: 2px;
         display: flex;
         align-items: center;
@@ -291,7 +291,7 @@ function formatDate(dateStr?: string | null): string {
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 13px;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       outline: none;
 
       &:focus {
@@ -315,14 +315,14 @@ function formatDate(dateStr?: string | null): string {
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 12px;
     transition: all 0.2s ease;
 
     &:hover {
       background: var(--bg-surface-low, #ffffff);
-      border-color: var(--border-subtle, #cbd5e1);
+      border-color: var(--border-subtle, #d8d3c6);
     }
 
     .utility-icon {
@@ -335,8 +335,8 @@ function formatDate(dateStr?: string | null): string {
       flex-shrink: 0;
 
       &.icon-rose {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
       }
 
       &.icon-indigo {
@@ -353,7 +353,7 @@ function formatDate(dateStr?: string | null): string {
         font-family: var(--font-headline, sans-serif);
         font-size: 13px;
         font-weight: 700;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         margin-bottom: 2px;
       }
 
@@ -379,12 +379,12 @@ function formatDate(dateStr?: string | null): string {
       flex-shrink: 0;
 
       &.btn-clear-cache {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
+        border: 1px solid rgba(39, 65, 53, 0.25);
 
         &:hover:not(:disabled) {
-          background: #df266a;
+          background: #274135;
           color: #ffffff;
         }
       }
@@ -414,7 +414,7 @@ function formatDate(dateStr?: string | null): string {
   justify-content: space-between;
   gap: 16px;
   padding-top: 12px;
-  border-top: 1px solid var(--border-hairline, #f1f5f9);
+  border-top: 1px solid var(--border-hairline, #f1efe8);
   font-size: 12px;
   flex-wrap: wrap;
 
@@ -428,7 +428,7 @@ function formatDate(dateStr?: string | null): string {
     }
 
     .ts-val {
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       font-weight: 600;
 
       &.font-mono {

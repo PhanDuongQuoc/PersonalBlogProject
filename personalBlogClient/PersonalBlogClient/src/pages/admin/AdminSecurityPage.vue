@@ -18,7 +18,7 @@
 
     <!-- 2. Loading State -->
     <div v-if="loading && !accountInfo" class="page-loading-box">
-      <q-spinner-tail color="pink-7" size="36px" />
+      <q-spinner-tail color="primary" size="36px" />
       <span class="loading-text">Đang tải thông tin tài khoản...</span>
     </div>
 
@@ -104,14 +104,14 @@ onMounted(() => {
       align-items: center;
       gap: 8px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7e3d9;
       color: #475569;
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        border-color: #df266a;
-        color: #df266a;
-        background: #fdf2f6;
+        border-color: #274135;
+        color: #274135;
+        background: #e7ede8;
       }
     }
   }

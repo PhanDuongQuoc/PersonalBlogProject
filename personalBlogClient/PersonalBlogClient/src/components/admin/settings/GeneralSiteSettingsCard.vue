@@ -95,7 +95,7 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
 <style scoped lang="scss">
 .settings-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 4px 20px rgba(11, 19, 38, 0.03);
@@ -103,7 +103,7 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
 
   &:hover {
     box-shadow: 0 8px 26px rgba(11, 19, 38, 0.06);
-    border-color: var(--border-subtle, #cbd5e1);
+    border-color: var(--border-subtle, #d8d3c6);
   }
 }
 
@@ -129,9 +129,9 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
       flex-shrink: 0;
 
       &.icon-rose {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
+        border: 1px solid rgba(39, 65, 53, 0.25);
       }
     }
 
@@ -139,7 +139,7 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       margin: 0 0 2px;
     }
 
@@ -155,9 +155,9 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
     font-family: var(--font-mono, monospace);
     font-size: 10.5px;
     font-weight: 700;
-    background: var(--bg-surface-lowest, #f8fafc);
+    background: var(--bg-surface-lowest, #f6f4ef);
     color: var(--text-secondary, #475569);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     padding: 3px 8px;
     border-radius: 6px;
   }
@@ -194,19 +194,19 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
     gap: 4px;
 
     .required-star {
-      color: #df266a;
+      color: #274135;
     }
   }
 
   .form-input, .form-textarea {
     width: 100%;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 9px;
     padding: 10px 14px;
     font-family: var(--font-body, sans-serif);
     font-size: 13.5px;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
     outline: none;
     transition: all 0.2s ease;
 
@@ -217,8 +217,8 @@ const model = defineModel<SiteGeneralSettings>({ required: true });
 
     &:focus {
       background: var(--bg-surface-low, #ffffff);
-      border-color: #df266a;
-      box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+      border-color: #274135;
+      box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
     }
 
     &.font-mono {

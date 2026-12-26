@@ -29,7 +29,6 @@
     <transition name="pop-scale">
       <button v-if="!isOpen" type="button" class="floating-chat-trigger" aria-label="Mở Trợ lý AI PDQ"
         title="Trò chuyện cùng Trợ lý Robot AI PDQ" @click="toggleChat">
-        <div class="trigger-glow-ring"></div>
         <div class="trigger-icon-box">
           <q-icon name="fa-solid fa-robot" size="24px" class="robot-fab-icon" />
         </div>
@@ -86,7 +85,7 @@
           <!-- Welcome Screen (When no conversation yet) -->
           <div v-if="messages.length === 0" class="welcome-card">
             <div class="welcome-icon-box">
-              <q-icon name="fa-solid fa-robot" size="24px" class="text-rose" />
+              <q-icon name="fa-solid fa-robot" size="24px" class="welcome-chat-icon" />
             </div>
             <h4 class="welcome-title">Xin chào! 👋</h4>
             <p class="welcome-desc">
@@ -176,7 +175,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, nextTick, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, reactive, nextTick, onMounted, onBeforeUnmount } from "vue";
 import type { ChatMessage } from "@/types/ai-chat";
 import { aiChatService } from "@/services/ai-chat.service";
 
@@ -184,7 +183,7 @@ const isOpen = ref(false);
 const isExpanded = ref(false);
 const isTyping = ref(false);
 const showGreeting = ref(false);
-let greetingTimer: any = null;
+let greetingTimer: ReturnType<typeof setTimeout> | null = null;
 
 const inputMessage = ref("");
 const messagesContainer = ref<HTMLElement | null>(null);
@@ -201,8 +200,15 @@ const followUpSuggestions = ref<string[]>([]);
 
 const messages = reactive<ChatMessage[]>([]);
 
+const handleEscapeKey = (event: KeyboardEvent) => {
+  if (event.key === "Escape" && isOpen.value) {
+    isOpen.value = false;
+    isExpanded.value = false;
+  }
+};
+
 onMounted(() => {
-  // Show welcoming speech bubble after 1.5s if chat is not opened yet
+  window.addEventListener("keydown", handleEscapeKey);
   greetingTimer = setTimeout(() => {
     if (!isOpen.value) {
       showGreeting.value = true;
@@ -211,6 +217,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  window.removeEventListener("keydown", handleEscapeKey);
   if (greetingTimer) clearTimeout(greetingTimer);
 });
 
@@ -390,34 +397,36 @@ function renderMarkdown(raw: string): string {
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 }
 
-/* 0. Proactive Greeting Speech Bubble */
+.welcome-chat-icon {
+  color: var(--accent-primary, #274135);
+}
+
+/* 0. Proactive Greeting Speech Bubble (Botanical Forest Theme) */
 .floating-greeting-bubble {
   position: absolute;
   bottom: 68px;
   right: 4px;
-  width: 260px;
-  background: var(--bg-surface, #0b1326);
-  border: 1px solid rgba(223, 38, 106, 0.35);
+  width: 268px;
+  background: var(--bg-surface, #fcfbf8);
+  border: 1px solid var(--border-subtle, #d8d3c6);
   border-radius: 18px 18px 4px 18px;
   padding: 14px 16px 12px;
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 16px rgba(223, 38, 106, 0.15);
+  box-shadow: var(--shadow-card-hover, 0 10px 26px rgba(31, 36, 33, 0.12));
   cursor: pointer;
   z-index: 10000;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
-    transform: translateY(-3px) scale(1.02);
-    border-color: #df266a;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(223, 38, 106, 0.3);
+    transform: translateY(-2px);
+    border-color: var(--accent-sage, #4a6b5d);
 
     .action-arrow {
       transform: translateX(4px);
-      color: #df266a;
+      color: var(--accent-primary, #274135);
     }
 
     .action-hint {
-      color: #df266a;
+      color: var(--accent-primary, #274135);
     }
   }
 
@@ -428,18 +437,18 @@ function renderMarkdown(raw: string): string {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-surface-high, #f1efe8);
     border: none;
-    color: var(--text-muted, #64748b);
+    color: var(--text-muted, #7b847e);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background: rgba(223, 38, 106, 0.25);
-      color: #df266a;
+      background: var(--accent-primary-container, #e7ede8);
+      color: var(--accent-primary, #274135);
     }
   }
 
@@ -459,19 +468,19 @@ function renderMarkdown(raw: string): string {
       }
 
       .greeting-badge {
-        font-family: var(--font-headline, sans-serif);
+        font-family: var(--font-body, sans-serif);
         font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: #df266a;
+        letter-spacing: 0.4px;
+        color: var(--accent-sage, #4a6b5d);
       }
     }
 
     .greeting-text {
       font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--text-primary, #dae2fd);
+      line-height: 1.5;
+      color: var(--text-primary, #1f2421);
       margin: 0;
       font-weight: 500;
     }
@@ -483,29 +492,29 @@ function renderMarkdown(raw: string): string {
       margin-top: 2px;
 
       .action-hint {
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 600;
-        color: var(--accent-secondary-text, #a5b4fc);
+        color: var(--accent-sage, #4a6b5d);
         transition: color 0.2s ease;
       }
 
       .action-arrow {
-        color: var(--accent-secondary-text, #a5b4fc);
-        transition: all 0.2s ease;
+        color: var(--accent-sage, #4a6b5d);
+        transition: transform 0.2s ease, color 0.2s ease;
       }
     }
   }
 
   .greeting-tail {
     position: absolute;
-    bottom: -8px;
+    bottom: -7px;
     right: 20px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-top: 8px solid var(--bg-surface, #0b1326);
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+    width: 12px;
+    height: 12px;
+    background: var(--bg-surface, #fcfbf8);
+    border-right: 1px solid var(--border-subtle, #d8d3c6);
+    border-bottom: 1px solid var(--border-subtle, #d8d3c6);
+    transform: rotate(45deg);
   }
 }
 
@@ -537,53 +546,30 @@ function renderMarkdown(raw: string): string {
   transform: translateY(12px) scale(0.92);
 }
 
-/* 1. Floating Trigger Button (Modern Circular Robot FAB) */
+/* 1. Floating Trigger Button (Forest Pine Circular Robot FAB) */
 .floating-chat-trigger {
   position: relative;
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #df266a 0%, #9333ea 50%, #6366f1 100%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent-primary, #274135) 0%, var(--accent-sage, #4a6b5d) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--accent-on-primary, #fcfbf8);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(223, 38, 106, 0.4), 0 0 20px rgba(147, 51, 234, 0.3);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: visible;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #df266a, #9333ea, #6366f1);
-    opacity: 0.45;
-    filter: blur(8px);
-    z-index: -1;
-    transition: opacity 0.3s ease, filter 0.3s ease;
-    animation: ring-pulse 3s infinite ease-in-out;
-  }
+  box-shadow: 0 8px 22px rgba(39, 65, 53, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease;
 
   &:hover {
-    transform: translateY(-4px) scale(1.08);
-    box-shadow: 0 16px 36px rgba(223, 38, 106, 0.55), 0 0 30px rgba(147, 51, 234, 0.5);
-
-    &::before {
-      opacity: 0.85;
-      filter: blur(12px);
-    }
-
-    .robot-fab-icon {
-      transform: scale(1.15) rotate(8deg);
-    }
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 12px 28px rgba(39, 65, 53, 0.38);
   }
 
   &:active {
-    transform: translateY(-1px) scale(0.96);
+    transform: scale(0.96);
   }
 
   .trigger-icon-box {
@@ -594,23 +580,19 @@ function renderMarkdown(raw: string): string {
     height: 100%;
 
     .robot-fab-icon {
-      color: #ffffff;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: var(--accent-on-primary, #fcfbf8);
     }
   }
 
   .status-pulse-dot {
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 13px;
-    height: 13px;
+    top: 1px;
+    right: 1px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #10b981;
-    border: 2.5px solid var(--bg-surface, #0b1326);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    animation: pulse-green 2s infinite;
+    background: #22c55e;
+    border: 2px solid var(--bg-surface, #fcfbf8);
   }
 }
 
@@ -720,12 +702,12 @@ function renderMarkdown(raw: string): string {
 /* Header */
 .panel-header {
   padding: 14px 18px;
-  background: var(--bg-surface-lowest, #060e20);
-  color: #ffffff;
+  background: var(--accent-primary, #274135);
+  color: var(--accent-on-primary, #fcfbf8);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 
   .header-left {
     display: flex;
@@ -737,7 +719,7 @@ function renderMarkdown(raw: string): string {
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #df266a 0%, #7c3aed 100%);
+      background: rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -750,8 +732,8 @@ function renderMarkdown(raw: string): string {
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: #10b981;
-        border: 2px solid var(--bg-surface-lowest, #060e20);
+        background: #22c55e;
+        border: 2px solid var(--accent-primary, #274135);
       }
     }
 
@@ -790,7 +772,7 @@ function renderMarkdown(raw: string): string {
       }
 
       &.btn-close:hover {
-        background: #df266a;
+        background: var(--accent-primary, #274135);
         color: #ffffff;
       }
     }
@@ -831,8 +813,8 @@ function renderMarkdown(raw: string): string {
     height: 44px;
     margin: 0 auto 10px;
     border-radius: 12px;
-    background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-    border: 1px solid rgba(223, 38, 106, 0.25);
+    background: var(--accent-primary-container, #e7ede8);
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -884,13 +866,13 @@ function renderMarkdown(raw: string): string {
       transition: all 0.2s ease;
 
       &:hover {
-        background: var(--accent-primary-container, rgba(223, 38, 106, 0.15));
-        border-color: var(--accent-primary, #df266a);
-        color: var(--accent-primary, #df266a);
+        background: var(--accent-primary-container, #e7ede8);
+        border-color: var(--accent-primary, #274135);
+        color: var(--accent-primary, #274135);
 
         .chip-arrow {
           transform: translateX(2px);
-          color: var(--accent-primary, #df266a);
+          color: var(--accent-primary, #274135);
         }
       }
 
@@ -916,14 +898,14 @@ function renderMarkdown(raw: string): string {
     }
 
     .msg-bubble {
-      background: var(--accent-primary, #df266a);
+      background: var(--accent-primary, #274135);
       color: #ffffff;
       border-radius: 14px 14px 2px 14px;
       padding: 10px 14px;
       font-size: 13px;
       line-height: 1.45;
       max-width: 270px;
-      box-shadow: 0 4px 14px rgba(223, 38, 106, 0.3);
+      box-shadow: var(--shadow-card);
     }
   }
 
@@ -934,9 +916,9 @@ function renderMarkdown(raw: string): string {
       width: 26px;
       height: 26px;
       border-radius: 8px;
-      background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-      color: var(--accent-primary, #df266a);
-      border: 1px solid rgba(223, 38, 106, 0.25);
+      background: var(--accent-primary-container, #e7ede8);
+      color: var(--accent-primary, #274135);
+      border: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -991,7 +973,7 @@ function renderMarkdown(raw: string): string {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent-primary, #df266a);
+    background: var(--accent-primary, #274135);
     animation: bounce 1.4s infinite ease-in-out both;
 
     &:nth-child(1) {
@@ -1047,7 +1029,7 @@ function renderMarkdown(raw: string): string {
 
       &:hover {
         background: var(--accent-secondary-container, rgba(99, 102, 241, 0.15));
-        border-color: var(--accent-primary, #df266a);
+        border-color: var(--accent-primary, #274135);
         color: var(--text-primary, #ffffff);
       }
     }
@@ -1089,12 +1071,12 @@ function renderMarkdown(raw: string): string {
   }
 
   .chat-link {
-    color: var(--accent-primary, #df266a);
+    color: var(--accent-primary, #274135);
     text-decoration: underline;
     font-weight: 600;
 
     &:hover {
-      color: var(--accent-primary-hover, #f43f7e);
+      color: var(--accent-primary-hover, #1d3329);
     }
   }
 
@@ -1102,7 +1084,7 @@ function renderMarkdown(raw: string): string {
     font-family: var(--font-mono, monospace);
     font-size: 11.5px;
     background: var(--bg-surface-container, #131b2e);
-    color: var(--accent-primary, #df266a);
+    color: var(--accent-primary, #274135);
     border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
     padding: 1px 5px;
     border-radius: 4px;
@@ -1139,8 +1121,8 @@ function renderMarkdown(raw: string): string {
 
     &:focus-within {
       background: var(--bg-surface-high, #171f33);
-      border-color: var(--accent-primary, #df266a);
-      box-shadow: 0 0 0 3px var(--accent-primary-container, rgba(223, 38, 106, 0.12));
+      border-color: var(--accent-primary, #274135);
+      box-shadow: 0 0 0 3px var(--accent-primary-container, #e7ede8);
     }
 
     .chat-input {
@@ -1161,7 +1143,7 @@ function renderMarkdown(raw: string): string {
       width: 32px;
       height: 32px;
       border-radius: 9px;
-      background: var(--accent-primary, #df266a);
+      background: var(--accent-primary, #274135);
       border: none;
       color: #ffffff;
       display: flex;
@@ -1171,7 +1153,7 @@ function renderMarkdown(raw: string): string {
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: var(--accent-primary-hover, #f43f7e);
+        background: var(--accent-primary-hover, #1d3329);
         transform: scale(1.04);
       }
 

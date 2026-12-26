@@ -13,15 +13,25 @@
           class="drawer-toggle-btn"
         />
 
-        <!-- Show Brand in Header only when drawer is closed on desktop or on mobile -->
+        <!-- Show Brand in Header when drawer is closed on desktop + Global Pill Search -->
         <div class="header-left-section">
           <router-link v-if="!leftDrawerOpen" to="/admin" class="brand gt-sm q-mr-md">
-            PDQ<span class="brand-suffix">Portfolio</span>
-            <span class="brand-badge">ADMIN</span>
+            <span class="brand-monogram">PQ</span>
+            <span class="brand-suffix">Admin</span>
           </router-link>
 
-          <div class="page-breadcrumb">
-            <q-icon name="fa-solid fa-shield-halved" size="14px" class="breadcrumb-icon text-primary" />
+          <button
+            type="button"
+            class="header-search-pill"
+            aria-label="Tìm nhanh quản trị"
+            @click="openQuickSearch"
+          >
+            <q-icon name="fa-solid fa-magnifying-glass" size="13px" class="search-ico" />
+            <span class="search-placeholder">Tìm nhanh trang quản trị...</span>
+            <kbd class="search-kbd gt-xs">Ctrl + K</kbd>
+          </button>
+
+          <div class="page-breadcrumb gt-md q-ml-md">
             <span class="breadcrumb-title">{{ currentRouteTitle }}</span>
           </div>
         </div>
@@ -68,7 +78,7 @@
                 <div class="notif-menu-header">
                   <div class="notif-header-left">
                     <div class="notif-header-title">
-                      <q-icon name="fa-solid fa-bell" size="13px" class="text-rose q-mr-xs" />
+                      <q-icon name="fa-solid fa-bell" size="13px" class="text-primary q-mr-xs" />
                       Thông báo
                     </div>
                     <span v-if="unreadContactsCount > 0" class="notif-count-pill">
@@ -91,7 +101,7 @@
                 <div class="notif-menu-body">
                   <!-- Loading -->
                   <div v-if="loadingNotifications" class="notif-loading">
-                    <q-spinner-dots size="24px" color="pink-7" />
+                    <q-spinner-dots size="24px" color="primary" />
                     <span>Đang tải thông báo...</span>
                   </div>
 
@@ -217,19 +227,19 @@
       :width="265"
       class="admin-drawer"
     >
-      <!-- Sidebar Brand Header -->
-      <div class="drawer-header">
-        <router-link to="/admin" class="brand">
-          PDQ<span class="brand-suffix">Portfolio</span>
-          <span class="brand-badge">ADMIN</span>
-        </router-link>
-      </div>
+      <div class="drawer-shell">
+        <!-- Sidebar Brand Header (Matches mockup stacked PQ + Portfolio Admin) -->
+        <div class="drawer-header">
+          <router-link to="/admin" class="drawer-brand-stack">
+            <span class="drawer-monogram">PQ</span>
+            <strong class="drawer-brand-title">Portfolio Admin</strong>
+            <span class="drawer-brand-sub">Quản trị Blog & Portfolio</span>
+          </router-link>
+        </div>
 
-      <q-separator class="drawer-sep" />
-
-      <!-- Sidebar Navigation Menu with all Management categories -->
-      <q-scroll-area class="drawer-scroll-area">
-        <q-list class="drawer-menu">
+        <!-- Sidebar Navigation Menu with all Management categories -->
+        <div class="drawer-scroll-body">
+          <q-list class="drawer-menu">
           <!-- SECTION: OVERVIEW -->
           <q-item-label header class="menu-header">TỔNG QUAN</q-item-label>
           <q-item clickable to="/admin" exact active-class="nav-item-active" class="nav-item">
@@ -296,7 +306,7 @@
             </q-item-section>
             <q-item-section class="nav-title">Hộp thư liên hệ</q-item-section>
             <q-item-section v-if="unreadContactsCount > 0" side>
-              <q-badge color="pink-7" rounded :label="unreadContactsCount" class="q-ml-auto" />
+              <q-badge color="primary" rounded :label="unreadContactsCount" class="q-ml-auto" />
             </q-item-section>
           </q-item>
 
@@ -340,7 +350,18 @@
             <q-item-section class="nav-title">Cài đặt hệ thống</q-item-section>
           </q-item>
 
-          <q-separator class="drawer-sep q-my-md" />
+          <q-separator class="drawer-sep q-my-sm" />
+
+          <!-- QUICK ACCESS -->
+          <q-item-label header class="menu-header">TRUY CẬP NHANH</q-item-label>
+          <q-item clickable to="/" class="nav-item">
+            <q-item-section avatar class="nav-avatar">
+              <div class="sidebar-icon-box">
+                <q-icon name="fa-solid fa-arrow-up-right-from-square" size="12px" />
+              </div>
+            </q-item-section>
+            <q-item-section class="nav-title">Xem Website</q-item-section>
+          </q-item>
 
           <!-- LOGOUT -->
           <q-item clickable @click="handleLogout" class="nav-item logout-nav-item">
@@ -351,9 +372,64 @@
             </q-item-section>
             <q-item-section class="nav-title text-negative">Đăng xuất</q-item-section>
           </q-item>
-        </q-list>
-      </q-scroll-area>
+          </q-list>
+        </div>
+
+        <!-- Bottom Floating Admin Profile Card & Botanical Accent (Matches mockup) -->
+        <div class="drawer-bottom-profile">
+          <svg class="drawer-botanical-bg" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+            <path d="M18 88 C 52 54, 96 32, 174 14" stroke="currentColor" stroke-width="1.3" opacity="0.28" />
+            <path d="M64 58 C 52 44, 54 28, 66 22 C 76 34, 76 46, 64 58 Z" fill="currentColor" opacity="0.14" />
+            <path d="M104 40 C 118 28, 134 28, 142 38 C 128 46, 116 46, 104 40 Z" fill="currentColor" opacity="0.16" />
+          </svg>
+          <router-link to="/admin/profile" class="sidebar-admin-card">
+            <q-avatar size="38px" class="sidebar-admin-avatar">
+              <img v-if="authStore.userAvatar" :src="authStore.userAvatar" alt="Avatar" />
+              <span v-else>{{ userInitials }}</span>
+            </q-avatar>
+            <div class="sidebar-admin-info">
+              <strong>{{ authStore.userDisplayName }}</strong>
+              <span>{{ authStore.userRole }}</span>
+            </div>
+          </router-link>
+          <div class="drawer-copy">© {{ currentYear }} Portfolio Admin</div>
+        </div>
+      </div>
     </q-drawer>
+
+    <!-- Quick Navigation Command Modal (Ctrl + K) -->
+    <q-dialog v-model="quickSearchOpen" position="top">
+      <div class="quick-search-dialog">
+        <div class="qs-input-row">
+          <q-icon name="fa-solid fa-magnifying-glass" size="15px" class="qs-ico" />
+          <input
+            ref="quickSearchInputRef"
+            v-model="quickSearchQuery"
+            type="text"
+            class="qs-input"
+            placeholder="Nhập tên trang quản trị (VD: Bài viết, Thống kê, Cài đặt...)"
+            @keydown.enter="jumpToFirstMatch"
+          />
+          <button type="button" class="qs-esc" @click="quickSearchOpen = false">ESC</button>
+        </div>
+        <div class="qs-list">
+          <button
+            v-for="item in filteredQuickRoutes"
+            :key="item.path"
+            type="button"
+            class="qs-item"
+            @click="goQuickRoute(item.path)"
+          >
+            <q-icon :name="item.icon" size="14px" class="qs-item-ico" />
+            <span>{{ item.label }}</span>
+            <span class="qs-item-path">{{ item.path }}</span>
+          </button>
+          <div v-if="filteredQuickRoutes.length === 0" class="qs-empty">
+            Không tìm thấy trang quản trị phù hợp.
+          </div>
+        </div>
+      </div>
+    </q-dialog>
 
     <!-- Page Content Container -->
     <q-page-container class="admin-container">
@@ -366,7 +442,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
 import { useAuthStore } from '@/stores/auth.store'
@@ -387,6 +463,59 @@ const unreadContactsCount = ref(0)
 const recentNotifications = ref<ContactMessage[]>([])
 const loadingNotifications = ref(false)
 const isBellRinging = ref(false)
+const currentYear = new Date().getFullYear()
+
+const quickSearchOpen = ref(false)
+const quickSearchQuery = ref('')
+const quickSearchInputRef = ref<HTMLInputElement | null>(null)
+
+const quickRoutes = [
+  { label: 'Bảng điều khiển', path: '/admin', icon: 'fa-solid fa-table-columns' },
+  { label: 'Thống kê & Báo cáo', path: '/admin/analytics', icon: 'fa-solid fa-chart-line' },
+  { label: 'Quản lý Bài viết', path: '/admin/posts', icon: 'fa-solid fa-newspaper' },
+  { label: 'Chủ đề & Danh mục', path: '/admin/categories', icon: 'fa-solid fa-layer-group' },
+  { label: 'Thẻ bài viết (Tags)', path: '/admin/tags', icon: 'fa-solid fa-tags' },
+  { label: 'Bình luận độc giả', path: '/admin/comments', icon: 'fa-solid fa-comments' },
+  { label: 'Hộp thư liên hệ', path: '/admin/contacts', icon: 'fa-solid fa-inbox' },
+  { label: 'Thông tin tác giả', path: '/admin/profile', icon: 'fa-solid fa-user-pen' },
+  { label: 'Kỹ năng & Kinh nghiệm', path: '/admin/skills', icon: 'fa-solid fa-graduation-cap' },
+  { label: 'Bảo mật & Tài khoản', path: '/admin/security', icon: 'fa-solid fa-shield-halved' },
+  { label: 'Cài đặt hệ thống', path: '/admin/settings', icon: 'fa-solid fa-sliders' },
+  { label: 'Xem Website công khai', path: '/home', icon: 'fa-solid fa-globe' }
+]
+
+const filteredQuickRoutes = computed(() => {
+  const q = quickSearchQuery.value.trim().toLowerCase()
+  if (!q) return quickRoutes
+  return quickRoutes.filter(
+    (r) => r.label.toLowerCase().includes(q) || r.path.toLowerCase().includes(q)
+  )
+})
+
+function openQuickSearch() {
+  quickSearchQuery.value = ''
+  quickSearchOpen.value = true
+  nextTick(() => {
+    quickSearchInputRef.value?.focus()
+  })
+}
+
+async function goQuickRoute(path: string) {
+  quickSearchOpen.value = false
+  await router.push(path)
+}
+
+function jumpToFirstMatch() {
+  const first = filteredQuickRoutes.value[0]
+  if (first) void goQuickRoute(first.path)
+}
+
+function handleGlobalShortcut(e: KeyboardEvent) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    openQuickSearch()
+  }
+}
 
 const userInitials = computed(() => {
   const name = authStore.userDisplayName || 'Admin'
@@ -492,13 +621,13 @@ function getInitials(name: string): string {
 }
 
 function getAvatarColor(name: string): string {
-  const colors = ['#df266a', '#4f46e5', '#059669', '#d97706', '#0284c7', '#7c3aed']
+  const colors = ['#274135', '#4f46e5', '#059669', '#d97706', '#0284c7', '#355246']
   let hash = 0
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash)
   }
   const index = Math.abs(hash) % colors.length
-  return colors[index] || '#df266a'
+  return colors[index] || '#274135'
 }
 
 
@@ -516,18 +645,20 @@ function toggleTheme() {
 
 onMounted(() => {
   const savedTheme = localStorage.getItem('portfolio-theme')
-  const preferDark = savedTheme !== 'light'
+  const preferDark = savedTheme === 'dark'
   applyTheme(preferDark)
 
   fetchUnreadCount()
   signalRService.start()
   signalRService.onNewContactMessage(handleGlobalNewContact)
   signalRService.onContactStatusUpdate(handleGlobalContactStatusUpdate)
+  window.addEventListener('keydown', handleGlobalShortcut)
 })
 
 onUnmounted(() => {
   signalRService.offNewContactMessage(handleGlobalNewContact)
   signalRService.offContactStatusUpdate(handleGlobalContactStatusUpdate)
+  window.removeEventListener('keydown', handleGlobalShortcut)
 })
 
 async function handleLogout() {
@@ -544,87 +675,340 @@ async function handleLogout() {
 
 <style scoped lang="scss">
 .admin-layout {
-  background-color: #f8fafc;
+  background-color: #f6f4ef;
   min-height: 100vh;
-  color: #0b1326;
+  color: #1f2421;
 }
 
 /* Header */
 .admin-header {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  color: #0b1326;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  background: #fcfbf8;
+  border-bottom: 1px solid #e7e3d9;
+  color: #1f2421;
+  box-shadow: 0 1px 3px rgba(31, 36, 33, 0.03);
 }
 
 .admin-toolbar {
   min-height: 64px;
-  padding: 0 20px;
+  padding: 0 22px;
 }
 
 .drawer-toggle-btn {
-  color: #475569;
+  color: #535c56;
   margin-right: 12px;
 
   &:hover {
-    color: #df266a;
-    background: #fdf2f6;
+    color: #274135;
+    background: #e7ede8;
   }
 }
 
 .header-left-section {
   display: flex;
   align-items: center;
+  flex: 1;
+  max-width: 560px;
+}
+
+.header-search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  background: var(--bg-surface, #fcfbf8);
+  border: 1px solid var(--border-subtle, #d8d3c6);
+  border-radius: 9999px;
+  padding: 7px 12px 7px 16px;
+  cursor: pointer;
+  color: var(--text-muted, #7b847e);
+  font-family: var(--font-body, sans-serif);
+  font-size: 13px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--accent-sage, #4a6b5d);
+    color: var(--text-primary, #1f2421);
+  }
+
+  .search-ico {
+    color: var(--text-muted, #7b847e);
+    flex-shrink: 0;
+  }
+
+  .search-placeholder {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-kbd {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 9999px;
+    background: var(--bg-surface-high, #f1efe8);
+    border: 1px solid var(--border-hairline, #e7e3d9);
+    color: var(--text-secondary, #535c56);
+    flex-shrink: 0;
+  }
+}
+
+.drawer-brand-stack {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 4px 2px;
+
+  .drawer-monogram {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: var(--accent-primary, #274135);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .drawer-brand-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary, #1f2421);
+    line-height: 1.25;
+  }
+
+  .drawer-brand-sub {
+    font-family: var(--font-body, sans-serif);
+    font-size: 0.76rem;
+    color: var(--text-muted, #7b847e);
+    margin-top: 2px;
+  }
+}
+
+.drawer-bottom-profile {
+  position: relative;
+  padding: 12px 14px 14px;
+  margin-top: auto;
+  overflow: hidden;
+
+  .drawer-botanical-bg {
+    position: absolute;
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 76px;
+    color: var(--accent-sage, #4a6b5d);
+    pointer-events: none;
+  }
+
+  .sidebar-admin-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--bg-surface-low, #ffffff);
+    border: 1px solid var(--border-hairline, #e7e3d9);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    transition: border-color 0.18s ease;
+
+    &:hover {
+      border-color: var(--accent-sage, #4a6b5d);
+    }
+  }
+
+  .sidebar-admin-avatar {
+    background: var(--accent-primary-container, #e7ede8);
+    color: var(--accent-primary, #274135);
+    font-weight: 700;
+    flex-shrink: 0;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  .sidebar-admin-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary, #1f2421);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    span {
+      font-size: 0.72rem;
+      color: var(--text-muted, #7b847e);
+    }
+  }
+
+  .drawer-copy {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-muted, #7b847e);
+  }
+}
+
+.quick-search-dialog {
+  width: min(520px, 92vw);
+  margin-top: 64px;
+  background: var(--bg-surface, #fcfbf8);
+  border: 1px solid var(--border-subtle, #d8d3c6);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card-hover);
+
+  .qs-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-hairline, #e7e3d9);
+
+    .qs-ico {
+      color: var(--accent-sage, #4a6b5d);
+    }
+
+    .qs-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary, #1f2421);
+      font-family: var(--font-body, sans-serif);
+      font-size: 14px;
+    }
+
+    .qs-esc {
+      border: 1px solid var(--border-hairline, #e7e3d9);
+      background: var(--bg-surface-high, #f1efe8);
+      color: var(--text-muted, #7b847e);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: var(--font-mono, monospace);
+      font-size: 11px;
+      cursor: pointer;
+    }
+  }
+
+  .qs-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .qs-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-primary, #1f2421);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+
+    .qs-item-ico {
+      color: var(--accent-sage, #4a6b5d);
+      width: 18px;
+    }
+
+    .qs-item-path {
+      margin-left: auto;
+      font-family: var(--font-mono, monospace);
+      font-size: 11.5px;
+      color: var(--text-muted, #7b847e);
+    }
+
+    &:hover {
+      background: var(--accent-primary-container, #e7ede8);
+    }
+  }
+
+  .qs-empty {
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted, #7b847e);
+  }
 }
 
 .page-breadcrumb {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border: 1px solid #e7e3d9;
   padding: 5px 14px;
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: #1f2421;
 
   .breadcrumb-icon {
-    color: #df266a;
+    color: #4a6b5d;
   }
 }
 
-/* Brand matching PortfolioHeader */
+/* Editorial Brand matching PortfolioHeader */
 .brand {
-  font-family: var(--font-headline, sans-serif);
-  color: #df266a;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: var(--font-body, sans-serif);
+  color: #274135;
+  font-size: 1.2rem;
+  font-weight: 700;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   transition: opacity 0.2s ease;
 
   &:hover {
     opacity: 0.9;
   }
 
+  .brand-monogram {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: #1f2421;
+    line-height: 1;
+  }
+
   .brand-suffix {
-    color: #0b1326;
-    font-weight: 600;
-    font-size: 1.2rem;
-    letter-spacing: -0.03em;
+    color: #535c56;
+    font-weight: 500;
+    font-size: 0.96rem;
   }
 
   .brand-badge {
     font-family: var(--font-mono, monospace);
     font-size: 9px;
     font-weight: 700;
-    color: #df266a;
-    background: #fdf2f6;
-    border: 1px solid rgba(223, 38, 106, 0.25);
+    color: #274135;
+    background: #e7ede8;
+    border: 1px solid rgba(39, 65, 53, 0.25);
     padding: 2px 6px;
     border-radius: 4px;
     letter-spacing: 0.08em;
@@ -644,14 +1028,14 @@ async function handleLogout() {
   height: 36px;
   border-radius: 10px;
   color: #64748b;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border: 1px solid #e7e3d9;
   transition: all 0.2s ease;
 
   &:hover {
-    color: #df266a;
-    border-color: #df266a;
-    background: #fdf2f6;
+    color: #274135;
+    border-color: #274135;
+    background: #e7ede8;
     transform: rotate(15deg);
   }
 }
@@ -668,18 +1052,18 @@ async function handleLogout() {
   height: 36px;
   border-radius: 10px;
   color: #64748b;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border: 1px solid #e7e3d9;
   transition: all 0.2s ease;
 
   &:hover {
-    color: #df266a;
-    border-color: #df266a;
-    background: #fdf2f6;
+    color: #274135;
+    border-color: #274135;
+    background: #e7ede8;
   }
 
   &.has-unread {
-    color: #df266a;
+    color: #274135;
     background: #fff1f2;
     border-color: #ffe4e6;
   }
@@ -696,7 +1080,7 @@ async function handleLogout() {
     height: 17px;
     padding: 0 4px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #df266a, #e11d48);
+    background: linear-gradient(135deg, #274135, #e11d48);
     color: #ffffff;
     font-family: var(--font-mono, monospace);
     font-size: 9.5px;
@@ -705,7 +1089,7 @@ async function handleLogout() {
     align-items: center;
     justify-content: center;
     border: 2px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(223, 38, 106, 0.4);
+    box-shadow: 0 2px 6px rgba(39, 65, 53, 0.4);
     line-height: 1;
   }
 }
@@ -731,20 +1115,20 @@ async function handleLogout() {
   text-decoration: none;
   padding: 6px 14px;
   border-radius: 9999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border: 1px solid #e7e3d9;
   transition: all 0.2s ease;
 
   &:hover {
-    color: #df266a;
-    border-color: #df266a;
-    background: #fdf2f6;
+    color: #274135;
+    border-color: #274135;
+    background: #e7ede8;
   }
 }
 
 .header-sep {
   height: 24px;
-  background: #e2e8f0;
+  background: #e7e3d9;
 }
 
 .user-btn {
@@ -753,11 +1137,11 @@ async function handleLogout() {
   transition: background 0.2s ease;
 
   &:hover {
-    background: #f1f5f9;
+    background: #f1efe8;
   }
 
   .user-avatar {
-    background: linear-gradient(135deg, #df266a, #6366f1);
+    background: linear-gradient(135deg, #274135, #6366f1);
     color: #ffffff;
     font-weight: 700;
     font-size: 14px;
@@ -774,12 +1158,12 @@ async function handleLogout() {
     .user-name {
       font-size: 13px;
       font-weight: 700;
-      color: #0b1326;
+      color: #1f2421;
     }
 
     .user-role {
       font-size: 10.5px;
-      color: #df266a;
+      color: #274135;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -790,7 +1174,7 @@ async function handleLogout() {
 /* User Dropdown */
 .user-dropdown-menu {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #e7e3d9 !important;
   border-radius: 12px !important;
   min-width: 230px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
@@ -801,7 +1185,7 @@ async function handleLogout() {
     .user-full-name {
       font-weight: 700;
       font-size: 14px;
-      color: #0b1326;
+      color: #1f2421;
     }
 
     .user-full-email {
@@ -826,7 +1210,7 @@ async function handleLogout() {
 /* Notification Dropdown Menu */
 .notification-dropdown-menu {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #e7e3d9 !important;
   border-radius: 14px !important;
   width: 360px;
   max-width: 90vw;
@@ -848,7 +1232,7 @@ async function handleLogout() {
         font-family: var(--font-headline, sans-serif);
         font-size: 14px;
         font-weight: 800;
-        color: #0b1326;
+        color: #1f2421;
         display: flex;
         align-items: center;
       }
@@ -858,7 +1242,7 @@ async function handleLogout() {
         border-radius: 999px;
         background: #fff1f2;
         border: 1px solid #ffe4e6;
-        color: #df266a;
+        color: #274135;
         font-family: var(--font-mono, monospace);
         font-size: 10.5px;
         font-weight: 700;
@@ -870,7 +1254,7 @@ async function handleLogout() {
       height: 26px;
       border-radius: 6px;
       background: transparent;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7e3d9;
       color: #64748b;
       display: flex;
       align-items: center;
@@ -879,14 +1263,14 @@ async function handleLogout() {
       transition: all 0.15s ease;
 
       &:hover {
-        color: #df266a;
-        border-color: #df266a;
+        color: #274135;
+        border-color: #274135;
       }
     }
   }
 
   .notif-menu-sep {
-    background: #f1f5f9;
+    background: #f1efe8;
   }
 
   .notif-menu-body {
@@ -914,7 +1298,7 @@ async function handleLogout() {
         width: 44px;
         height: 44px;
         border-radius: 50%;
-        background: #f8fafc;
+        background: #f6f4ef;
         color: #94a3b8;
         display: flex;
         align-items: center;
@@ -948,26 +1332,26 @@ async function handleLogout() {
       padding: 12px 16px;
       cursor: pointer;
       transition: background 0.15s ease;
-      border-bottom: 1px solid #f8fafc;
+      border-bottom: 1px solid #f6f4ef;
 
       &:last-child {
         border-bottom: none;
       }
 
       &:hover {
-        background: #f8fafc;
+        background: #f6f4ef;
       }
 
       &.item-is-unread {
-        background: #fff8f9;
+        background: #edf1ec;
 
         &:hover {
-          background: #fff1f4;
+          background: #e7ede8;
         }
 
         .notif-subject-line {
           font-weight: 700;
-          color: #0b1326;
+          color: #1f2421;
         }
       }
 
@@ -1002,7 +1386,7 @@ async function handleLogout() {
             font-family: var(--font-headline, sans-serif);
             font-size: 12.5px;
             font-weight: 700;
-            color: #0b1326;
+            color: #1f2421;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1047,8 +1431,8 @@ async function handleLogout() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #df266a;
-          box-shadow: 0 0 6px rgba(223, 38, 106, 0.8);
+          background: #274135;
+          box-shadow: 0 0 6px rgba(39, 65, 53, 0.8);
         }
       }
     }
@@ -1067,14 +1451,14 @@ async function handleLogout() {
       font-family: var(--font-headline, sans-serif);
       font-size: 12px;
       font-weight: 700;
-      color: #df266a;
+      color: #274135;
       text-decoration: none;
       padding: 6px 12px;
       border-radius: 8px;
       transition: all 0.15s ease;
 
       &:hover {
-        background: #fdf2f6;
+        background: #e7ede8;
       }
     }
   }
@@ -1082,30 +1466,41 @@ async function handleLogout() {
 
 /* Drawer / Sidebar */
 .admin-drawer {
-  background-color: #ffffff;
-  border-right: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
+  background-color: #fcfbf8;
+  border-right: 1px solid #e7e3d9;
 }
 
 :global(body:not(.portfolio-light)) .admin-drawer {
-  background-color: #0b1326 !important;
-  border-right: 1px solid rgba(248, 250, 252, 0.08) !important;
+  background-color: #181f1c !important;
+  border-right: 1px solid rgba(240, 238, 233, 0.09) !important;
+}
+
+.drawer-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }
 
 .drawer-header {
-  height: 64px;
-  padding: 0 20px;
+  padding: 20px 20px 10px;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .drawer-sep {
-  background: #f1f5f9;
+  background: #e7e3d9;
 }
 
-.drawer-scroll-area {
-  height: calc(100vh - 65px);
+.drawer-scroll-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(123, 132, 126, 0.3) transparent;
 }
 
 .drawer-menu {
@@ -1140,95 +1535,51 @@ async function handleLogout() {
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      background: #f1efe8;
+      color: #4a6b5d;
+      border: 1px solid #e7e3d9;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 
-      &.icon-pink {
-        background: #fdf2f6;
-        color: #df266a;
-        border: 1px solid #fce7f3;
-      }
-      &.icon-cyan {
-        background: #f0f9ff;
-        color: #0284c7;
-        border: 1px solid #e0f2fe;
-      }
-      &.icon-rose {
-        background: #fff1f2;
-        color: #e11d48;
-        border: 1px solid #ffe4e6;
-      }
-      &.icon-indigo {
-        background: #eef2ff;
-        color: #4f46e5;
-        border: 1px solid #e0e7ff;
-      }
-      &.icon-amber {
-        background: #fffbeb;
-        color: #d97706;
-        border: 1px solid #fef3c7;
-      }
-      &.icon-teal {
-        background: #f0fdfa;
-        color: #0d9488;
-        border: 1px solid #ccfbf1;
-      }
-      &.icon-purple {
-        background: #faf5ff;
-        color: #9333ea;
-        border: 1px solid #f3e8ff;
-      }
-      &.icon-violet {
-        background: #f5f3ff;
-        color: #6366f1;
-        border: 1px solid #ede9fe;
-      }
-      &.icon-emerald {
-        background: #ecfdf5;
-        color: #059669;
-        border: 1px solid #d1fae5;
-      }
-      &.icon-slate {
-        background: #f1f5f9;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-      }
       &.icon-red {
-        background: #fef2f2;
-        color: #ef4444;
-        border: 1px solid #fee2e2;
+        background: rgba(197, 59, 59, 0.1);
+        color: #c53b3b;
+        border: 1px solid rgba(197, 59, 59, 0.2);
       }
     }
 
     .nav-title {
       font-size: 13.5px;
       font-weight: 500;
-      color: #334155;
+      color: #535c56;
     }
 
     &:hover {
-      background: #f8fafc;
+      background: #f6f4ef;
 
       .nav-title {
-        color: #0b1326;
+        color: #1f2421;
         font-weight: 600;
       }
 
-      .sidebar-icon-box {
-        transform: scale(1.08);
+      .sidebar-icon-box:not(.icon-red) {
+        background: #e7ede8;
+        color: #274135;
       }
     }
 
     &.nav-item-active {
-      background: #fdf2f6;
-      border-left: 3px solid #df266a;
+      background: #e7ede8;
+      border-left: 3px solid #274135;
 
       .nav-title {
-        color: #df266a;
-        font-weight: 700;
+        color: #1f2421;
+        font-weight: 600;
       }
 
       .sidebar-icon-box {
-        box-shadow: 0 2px 6px rgba(223, 38, 106, 0.2);
+        background: #274135;
+        color: #fcfbf8;
+        border-color: #274135;
       }
     }
   }
@@ -1288,7 +1639,7 @@ async function handleLogout() {
       .item-avatar {
         min-width: 28px;
         padding-right: 8px;
-        color: #df266a;
+        color: #274135;
       }
 
       .item-label,
@@ -1316,12 +1667,12 @@ async function handleLogout() {
 
 body.portfolio-light .user-dropdown-menu {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  color: #0b1326 !important;
+  border: 1px solid #e7e3d9 !important;
+  color: #1f2421 !important;
 
   .dropdown-header {
     .user-full-name {
-      color: #0b1326 !important;
+      color: #1f2421 !important;
     }
     .user-full-email {
       color: #64748b !important;
@@ -1330,24 +1681,24 @@ body.portfolio-light .user-dropdown-menu {
 
   .dropdown-list {
     .dropdown-item {
-      color: #0b1326 !important;
+      color: #1f2421 !important;
 
       .item-label,
       .q-item__section--main {
-        color: #0b1326 !important;
+        color: #1f2421 !important;
       }
 
       &:hover {
-        background: #fdf2f6 !important;
-        color: #df266a !important;
+        background: #e7ede8 !important;
+        color: #274135 !important;
 
         .item-label,
         .q-item__section--main {
-          color: #df266a !important;
+          color: #274135 !important;
         }
 
         .item-avatar {
-          color: #df266a !important;
+          color: #274135 !important;
         }
       }
     }

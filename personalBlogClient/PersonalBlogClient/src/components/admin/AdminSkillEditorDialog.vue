@@ -240,14 +240,14 @@ async function handleSubmit() {
 }
 
 .skill-modal-container {
-  background: #f8fafc;
+  background: #f6f4ef;
   display: flex;
   flex-direction: column;
   width: 580px;
   max-width: 95vw;
   max-height: 90vh;
   border-radius: 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
@@ -255,7 +255,7 @@ async function handleSubmit() {
 /* Header */
 .editor-header-bar {
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e3d9;
   height: 64px;
   padding: 0 24px;
   display: flex;
@@ -274,8 +274,8 @@ async function handleSubmit() {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #f1efe8;
+      border: 1px solid #e7e3d9;
       color: #475569;
       display: flex;
       align-items: center;
@@ -285,9 +285,9 @@ async function handleSubmit() {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
-        border-color: #df266a;
+        border-color: #274135;
       }
     }
 
@@ -298,7 +298,7 @@ async function handleSubmit() {
         font-family: var(--font-mono, monospace);
         font-size: 10px;
         font-weight: 700;
-        color: #df266a;
+        color: #274135;
         letter-spacing: 0.06em;
         display: block;
       }
@@ -307,7 +307,7 @@ async function handleSubmit() {
         font-family: var(--font-headline, sans-serif);
         font-size: 15px;
         font-weight: 700;
-        color: #0b1326;
+        color: #1f2421;
         margin: 0;
         white-space: nowrap;
         overflow: hidden;
@@ -324,7 +324,7 @@ async function handleSubmit() {
 
     .btn-cancel-flat {
       background: transparent;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7e3d9;
       padding: 8px 16px;
       border-radius: 9999px;
       font-family: var(--font-headline, sans-serif);
@@ -335,13 +335,13 @@ async function handleSubmit() {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #f1f5f9;
-        color: #0b1326;
+        background: #f1efe8;
+        color: #1f2421;
       }
     }
 
     .btn-save-primary {
-      background: #df266a;
+      background: #274135;
       color: #ffffff;
       font-family: var(--font-headline, sans-serif);
       font-size: 13.5px;
@@ -353,13 +353,13 @@ async function handleSubmit() {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(223, 38, 106, 0.25);
+      box-shadow: 0 4px 12px rgba(39, 65, 53, 0.25);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: #be185d;
+        background: #1d3329;
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(223, 38, 106, 0.35);
+        box-shadow: 0 6px 16px rgba(39, 65, 53, 0.35);
       }
 
       &:disabled {
@@ -407,18 +407,18 @@ async function handleSubmit() {
 .select-custom-field {
   width: 100%;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 10px;
   padding: 10px 14px;
   font-family: var(--font-headline, sans-serif);
   font-size: 13.5px;
-  color: #0b1326;
+  color: #1f2421;
   outline: none;
   transition: all 0.2s ease;
 
   &:focus {
-    border-color: #df266a;
-    box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+    border-color: #274135;
+    box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
   }
 }
 
@@ -444,7 +444,7 @@ async function handleSubmit() {
 
   .range-slider {
     width: 100%;
-    accent-color: #df266a;
+    accent-color: #274135;
     cursor: pointer;
   }
 }
@@ -452,7 +452,7 @@ async function handleSubmit() {
 /* Preview Card */
 .skill-preview-card {
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -471,8 +471,8 @@ async function handleSubmit() {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: var(--bg-surface-lowest, #f8fafc);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    background: var(--bg-surface-lowest, #f6f4ef);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 10px;
     padding: 12px 16px;
 
@@ -481,11 +481,11 @@ async function handleSubmit() {
       height: 40px;
       border-radius: 10px;
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #df266a;
+      color: #274135;
       flex-shrink: 0;
     }
 
@@ -504,7 +504,7 @@ async function handleSubmit() {
           font-family: var(--font-headline, sans-serif);
           font-size: 14px;
           font-weight: 700;
-          color: var(--text-primary, #0b1326);
+          color: var(--text-primary, #1f2421);
         }
 
         .preview-percent {
@@ -518,13 +518,13 @@ async function handleSubmit() {
       .preview-progress-bar {
         width: 100%;
         height: 6px;
-        background: var(--border-hairline, #e2e8f0);
+        background: var(--border-hairline, #e7e3d9);
         border-radius: 9999px;
         overflow: hidden;
 
         .progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #df266a, #4f46e5);
+          background: linear-gradient(90deg, #274135, #4f46e5);
           border-radius: 9999px;
           transition: width 0.3s ease;
         }

@@ -15,7 +15,7 @@
       <div class="contact-grid-layout">
         <!-- Left Column: Availability, Dossier & Direct Coordinates -->
         <aside class="contact-context-column">
-          <!-- Availability Micro-Badge Component (Skill-AI Mandate) -->
+          <!-- Availability Micro-Badge -->
           <div class="availability-indicator-box">
             <span class="pulse-emerald-dot"></span>
             <span class="availability-text">{{ text.contactAvailableBadge }}</span>
@@ -186,7 +186,7 @@
                 <button type="submit"
                   :disabled="isSubmitting || !form.name.trim() || !form.email.trim() || !form.message.trim()"
                   class="editorial-submit-btn">
-                  <q-spinner v-if="isSubmitting" size="18px" color="dark" />
+                  <q-spinner v-if="isSubmitting" size="18px" color="white" />
                   <template v-else>
                     <span>{{ text.contactSubmit }}</span>
                     <q-icon name="fa-solid fa-arrow-right" size="14px" class="btn-arrow" />
@@ -393,9 +393,9 @@ onMounted(() => {
 }
 
 .portfolio-content {
-  margin: 0 auto;
-  max-width: 1140px;
-  padding: 40px 32px 80px;
+  width: 100%;
+  max-width: none;
+  padding: 36px clamp(22px, 3.6vw, 52px) 72px;
   box-sizing: border-box;
 }
 
@@ -452,59 +452,39 @@ onMounted(() => {
   flex-direction: column;
 }
 
-/* Availability Micro-Badge Component (Skill_AIGEN Mandate) */
 .availability-indicator-box {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(223, 38, 106, 0.08);
-  border: 1px solid rgba(223, 38, 106, 0.25);
+  gap: 8px;
+  background: var(--accent-primary-container);
   border-radius: var(--radius-pill);
-  padding: 6px 14px;
+  padding: 5px 14px;
   width: fit-content;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 
   .pulse-emerald-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--accent-primary);
-    box-shadow: 0 0 10px var(--accent-primary);
-    animation: pulseGlow 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    background: var(--accent-sage);
   }
 
   .availability-text {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--accent-primary);
-    text-transform: uppercase;
-  }
-}
-
-@keyframes pulseGlow {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.5;
-    transform: scale(1.3);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-sage);
   }
 }
 
 .contact-hero-title {
-  font-family: var(--font-headline);
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  margin: 0 0 16px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
 }
 
 .contact-hero-desc {
@@ -534,8 +514,8 @@ onMounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    border-color: rgba(223, 38, 106, 0.3);
-    background: var(--bg-surface-high);
+    border-color: var(--accent-sage);
+    background: var(--bg-surface);
   }
 
   .channel-icon-box {
@@ -634,7 +614,7 @@ onMounted(() => {
 
   &:hover {
     color: var(--accent-primary);
-    border-color: rgba(223, 38, 106, 0.4);
+    border-color: var(--accent-sage);
     background: var(--bg-surface-high);
 
     .arrow-up {
@@ -789,38 +769,27 @@ onMounted(() => {
 }
 
 .editorial-submit-btn {
-  font-family: var(--font-headline);
+  font-family: var(--font-body);
   background: var(--accent-primary);
-  color: #022c22;
-  font-size: 0.92rem;
-  font-weight: 700;
+  color: var(--accent-on-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
   border: none;
-  border-radius: var(--radius-md);
-  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  padding: 12px 26px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-
-  .btn-arrow {
-    transition: transform 0.2s ease;
-  }
+  gap: 8px;
+  transition: background-color 0.18s ease;
 
   &:hover:not(:disabled) {
     background: var(--accent-primary-hover);
-    box-shadow: 0 6px 20px rgba(223, 38, 106, 0.35);
-    transform: translateY(-2px);
-
-    .btn-arrow {
-      transform: translateX(4px);
-    }
   }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
   }
 }
 
@@ -828,8 +797,8 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -838,20 +807,20 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
-  border-radius: var(--radius-lg);
-  padding: 24px 20px;
+  border-radius: 16px;
+  padding: 20px;
   margin-bottom: 20px;
 
   &.success-banner {
-    background: rgba(223, 38, 106, 0.1);
-    border: 1px solid rgba(223, 38, 106, 0.3);
+    background: var(--accent-primary-container);
+    border: 1px solid var(--border-subtle);
 
     .alert-icon-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--accent-primary);
-      color: #022c22;
+      color: var(--accent-on-primary);
       display: flex;
       align-items: center;
       justify-content: center;

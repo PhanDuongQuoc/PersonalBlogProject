@@ -74,7 +74,7 @@ defineProps<{
 
 .stat-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 14px;
   padding: 16px 18px;
   display: flex;
@@ -86,7 +86,7 @@ defineProps<{
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(11, 19, 38, 0.06);
-    border-color: #cbd5e1;
+    border-color: #d8d3c6;
   }
 
   &.has-unread {
@@ -110,9 +110,9 @@ defineProps<{
     }
 
     &.icon-rose {
-      background: #fdf2f6;
-      color: #df266a;
-      border: 1px solid #fce7f3;
+      background: #e7ede8;
+      color: #274135;
+      border: 1px solid #e7ede8;
     }
 
     &.icon-emerald {
@@ -148,19 +148,19 @@ defineProps<{
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #df266a;
+      background: #274135;
       animation: pulse-red 1.5s infinite;
     }
 
     .stat-value {
       font-size: 22px;
       font-weight: 800;
-      color: #0b1326;
+      color: #1f2421;
       line-height: 1.2;
       margin-top: 2px;
 
       &.text-rose {
-        color: #df266a;
+        color: #274135;
       }
 
       &.text-emerald {
@@ -172,13 +172,13 @@ defineProps<{
 
 @keyframes pulse-red {
   0% {
-    box-shadow: 0 0 0 0 rgba(223, 38, 106, 0.7);
+    box-shadow: 0 0 0 0 rgba(39, 65, 53, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(223, 38, 106, 0);
+    box-shadow: 0 0 0 6px rgba(39, 65, 53, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(223, 38, 106, 0);
+    box-shadow: 0 0 0 0 rgba(39, 65, 53, 0);
   }
 }
 </style>

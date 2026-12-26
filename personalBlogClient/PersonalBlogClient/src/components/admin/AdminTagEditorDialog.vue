@@ -214,14 +214,14 @@ async function handleSubmit() {
 }
 
 .tag-modal-container {
-  background: #f8fafc;
+  background: #f6f4ef;
   display: flex;
   flex-direction: column;
   width: 560px;
   max-width: 95vw;
   max-height: 90vh;
   border-radius: 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
@@ -229,7 +229,7 @@ async function handleSubmit() {
 /* Header */
 .editor-header-bar {
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e3d9;
   height: 64px;
   padding: 0 24px;
   display: flex;
@@ -248,8 +248,8 @@ async function handleSubmit() {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #f1efe8;
+      border: 1px solid #e7e3d9;
       color: #475569;
       display: flex;
       align-items: center;
@@ -259,9 +259,9 @@ async function handleSubmit() {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
-        border-color: #df266a;
+        border-color: #274135;
       }
     }
 
@@ -272,7 +272,7 @@ async function handleSubmit() {
         font-family: var(--font-mono, monospace);
         font-size: 10px;
         font-weight: 700;
-        color: #df266a;
+        color: #274135;
         letter-spacing: 0.06em;
         display: block;
       }
@@ -281,7 +281,7 @@ async function handleSubmit() {
         font-family: var(--font-headline, sans-serif);
         font-size: 15px;
         font-weight: 700;
-        color: #0b1326;
+        color: #1f2421;
         margin: 0;
         white-space: nowrap;
         overflow: hidden;
@@ -298,7 +298,7 @@ async function handleSubmit() {
 
     .btn-cancel-flat {
       background: transparent;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7e3d9;
       padding: 8px 16px;
       border-radius: 9999px;
       font-family: var(--font-headline, sans-serif);
@@ -309,13 +309,13 @@ async function handleSubmit() {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #f1f5f9;
-        color: #0b1326;
+        background: #f1efe8;
+        color: #1f2421;
       }
     }
 
     .btn-save-primary {
-      background: #df266a;
+      background: #274135;
       color: #ffffff;
       font-family: var(--font-headline, sans-serif);
       font-size: 13.5px;
@@ -327,13 +327,13 @@ async function handleSubmit() {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 12px rgba(223, 38, 106, 0.25);
+      box-shadow: 0 4px 12px rgba(39, 65, 53, 0.25);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: #be185d;
+        background: #1d3329;
         transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(223, 38, 106, 0.35);
+        box-shadow: 0 6px 16px rgba(39, 65, 53, 0.35);
       }
 
       &:disabled {
@@ -374,21 +374,21 @@ async function handleSubmit() {
     display: flex;
     align-items: center;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
     border-radius: 12px;
     padding: 0 14px;
     transition: all 0.2s ease;
 
     &:focus-within {
-      border-color: #df266a;
-      box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+      border-color: #274135;
+      box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
     }
 
     .tag-hash-prefix {
       font-family: var(--font-headline, sans-serif);
       font-size: 18px;
       font-weight: 800;
-      color: #df266a;
+      color: #274135;
       margin-right: 6px;
     }
 
@@ -400,7 +400,7 @@ async function handleSubmit() {
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: #0b1326;
+      color: #1f2421;
       background: transparent;
     }
   }
@@ -410,7 +410,7 @@ async function handleSubmit() {
     align-items: center;
     gap: 8px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
     border-radius: 8px;
     padding: 6px 12px;
 
@@ -428,13 +428,13 @@ async function handleSubmit() {
       outline: none;
       font-family: var(--font-mono, monospace);
       font-size: 12px;
-      color: #0b1326;
+      color: #1f2421;
       background: transparent;
     }
 
     .btn-regenerate-slug {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: #f1efe8;
+      border: 1px solid #d8d3c6;
       border-radius: 6px;
       padding: 4px 8px;
       font-size: 11px;
@@ -447,15 +447,15 @@ async function handleSubmit() {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #e2e8f0;
-        color: #0b1326;
+        background: #e7e3d9;
+        color: #1f2421;
       }
     }
   }
 
   .tag-preview-card {
     background: var(--bg-surface-lowest, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 12px;
     padding: 16px;
     display: flex;

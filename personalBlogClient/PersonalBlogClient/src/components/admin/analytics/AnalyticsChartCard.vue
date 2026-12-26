@@ -81,7 +81,7 @@ defineEmits<{
 
 <style scoped lang="scss">
 .analytics-chart-card {
-  background: var(--bg-surface, #0b1326);
+  background: var(--bg-surface, #1f2421);
   border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
   border-radius: 16px;
   box-shadow: var(--shadow-card, 0 4px 20px rgba(0, 0, 0, 0.3));
@@ -115,12 +115,12 @@ defineEmits<{
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: var(--accent-primary-container, rgba(223, 38, 106, 0.12));
-      color: var(--accent-primary, #df266a);
+      background: var(--accent-primary-container, rgba(39, 65, 53, 0.12));
+      color: var(--accent-primary, #274135);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(223, 38, 106, 0.25);
+      border: 1px solid rgba(39, 65, 53, 0.25);
     }
 
     .chart-title {
@@ -147,7 +147,7 @@ defineEmits<{
 
   .filter-select {
     appearance: none;
-    background: var(--bg-surface-container, #131b2e);
+    background: var(--bg-surface-container, #1c2420);
     border: 1px solid var(--border-subtle, rgba(248, 250, 252, 0.12));
     border-radius: 9px;
     padding: 7px 28px 7px 12px;
@@ -160,18 +160,18 @@ defineEmits<{
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: var(--accent-primary, #df266a);
+      border-color: var(--accent-primary, #274135);
       background: var(--bg-surface-high, #171f33);
     }
 
     &:focus {
-      border-color: var(--accent-primary, #df266a);
+      border-color: var(--accent-primary, #274135);
       background: var(--bg-surface-high, #171f33);
-      box-shadow: 0 0 0 2px var(--accent-primary-container, rgba(223, 38, 106, 0.15));
+      box-shadow: 0 0 0 2px var(--accent-primary-container, rgba(39, 65, 53, 0.15));
     }
 
     option {
-      background: var(--bg-surface, #0b1326);
+      background: var(--bg-surface, #1f2421);
       color: var(--text-primary, #dae2fd);
     }
   }

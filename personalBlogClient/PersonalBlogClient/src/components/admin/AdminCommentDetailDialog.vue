@@ -201,14 +201,14 @@ function formatDateTime(dateStr: string): string {
 }
 
 .comment-modal-container {
-  background: #f8fafc;
+  background: #f6f4ef;
   display: flex;
   flex-direction: column;
   width: 640px;
   max-width: 95vw;
   max-height: 90vh;
   border-radius: 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
@@ -216,7 +216,7 @@ function formatDateTime(dateStr: string): string {
 /* Header */
 .modal-header-bar {
   background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e7e3d9;
   height: 64px;
   padding: 0 24px;
   display: flex;
@@ -235,8 +235,8 @@ function formatDateTime(dateStr: string): string {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #f1efe8;
+      border: 1px solid #e7e3d9;
       color: #475569;
       display: flex;
       align-items: center;
@@ -246,9 +246,9 @@ function formatDateTime(dateStr: string): string {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
-        border-color: #df266a;
+        border-color: #274135;
       }
     }
 
@@ -259,7 +259,7 @@ function formatDateTime(dateStr: string): string {
         font-family: var(--font-mono, monospace);
         font-size: 10px;
         font-weight: 700;
-        color: #df266a;
+        color: #274135;
         letter-spacing: 0.06em;
         display: block;
       }
@@ -268,7 +268,7 @@ function formatDateTime(dateStr: string): string {
         font-family: var(--font-headline, sans-serif);
         font-size: 15px;
         font-weight: 700;
-        color: #0b1326;
+        color: #1f2421;
         margin: 0;
         white-space: nowrap;
         overflow: hidden;
@@ -280,10 +280,10 @@ function formatDateTime(dateStr: string): string {
 
   .status-selector-wrap {
     display: flex;
-    background: #f1f5f9;
+    background: #f1efe8;
     padding: 3px;
     border-radius: 9999px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
 
     .status-opt-btn {
       background: transparent;
@@ -334,7 +334,7 @@ function formatDateTime(dateStr: string): string {
 
   .detail-section-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
     border-radius: 12px;
     padding: 16px;
     display: flex;
@@ -398,7 +398,7 @@ function formatDateTime(dateStr: string): string {
           font-family: var(--font-headline, sans-serif);
           font-size: 15px;
           font-weight: 700;
-          color: #0b1326;
+          color: #1f2421;
         }
 
         .author-role-badge {
@@ -415,9 +415,9 @@ function formatDateTime(dateStr: string): string {
           }
 
           &.role-guest {
-            background: #f1f5f9;
+            background: #f1efe8;
             color: #64748b;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #e7e3d9;
           }
         }
       }
@@ -430,7 +430,7 @@ function formatDateTime(dateStr: string): string {
         color: #64748b;
 
         .meta-dot {
-          color: #cbd5e1;
+          color: #d8d3c6;
         }
       }
     }
@@ -447,13 +447,13 @@ function formatDateTime(dateStr: string): string {
       font-family: var(--font-headline, sans-serif);
       font-size: 13.5px;
       font-weight: 700;
-      color: #0b1326;
+      color: #1f2421;
       line-height: 1.4;
     }
 
     .btn-view-post {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: #f6f4ef;
+      border: 1px solid #d8d3c6;
       border-radius: 6px;
       padding: 5px 10px;
       font-family: var(--font-headline, sans-serif);
@@ -468,9 +468,9 @@ function formatDateTime(dateStr: string): string {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
-        border-color: #df266a;
+        border-color: #274135;
       }
     }
   }
@@ -484,8 +484,8 @@ function formatDateTime(dateStr: string): string {
       color: #1e293b;
       white-space: pre-wrap;
       word-break: break-word;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f6f4ef;
+      border: 1px solid #e7e3d9;
       border-radius: 8px;
       padding: 12px 16px;
       margin-top: 4px;
@@ -496,7 +496,7 @@ function formatDateTime(dateStr: string): string {
 /* Footer */
 .modal-footer-bar {
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e7e3d9;
   height: 60px;
   padding: 0 24px;
   display: flex;
@@ -522,8 +522,8 @@ function formatDateTime(dateStr: string): string {
   }
 
   .btn-close-modal {
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
+    background: #f1efe8;
+    border: 1px solid #e7e3d9;
     padding: 7px 18px;
     border-radius: 9999px;
     font-family: var(--font-headline, sans-serif);
@@ -534,8 +534,8 @@ function formatDateTime(dateStr: string): string {
     transition: all 0.2s ease;
 
     &:hover {
-      background: #e2e8f0;
-      color: #0b1326;
+      background: #e7e3d9;
+      color: #1f2421;
     }
   }
 }
