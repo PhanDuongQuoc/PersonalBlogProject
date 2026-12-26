@@ -115,7 +115,7 @@ function clearSearch() {
   gap: 12px;
   flex-wrap: wrap;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 14px;
   padding: 10px 14px;
   box-shadow: 0 4px 18px rgba(11, 19, 38, 0.02);
@@ -155,11 +155,11 @@ function clearSearch() {
       width: 100%;
       height: 38px;
       padding: 0 32px 0 34px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #f6f4ef;
+      border: 1px solid #e7e3d9;
       border-radius: 9px;
       font-size: 13px;
-      color: #0b1326;
+      color: #1f2421;
       outline: none;
       transition: all 0.2s ease;
 
@@ -170,8 +170,8 @@ function clearSearch() {
 
       &:focus {
         background: #ffffff;
-        border-color: #df266a;
-        box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+        border-color: #274135;
+        box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
       }
     }
 
@@ -181,7 +181,7 @@ function clearSearch() {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #e2e8f0;
+      background: #e7e3d9;
       border: none;
       color: #64748b;
       cursor: pointer;
@@ -190,8 +190,8 @@ function clearSearch() {
       justify-content: center;
 
       &:hover {
-        background: #cbd5e1;
-        color: #0b1326;
+        background: #d8d3c6;
+        color: #1f2421;
       }
     }
   }
@@ -200,7 +200,7 @@ function clearSearch() {
     height: 38px;
     padding: 0 14px;
     border-radius: 9px;
-    background: #0b1326;
+    background: #1f2421;
     color: #ffffff;
     font-family: var(--font-headline, sans-serif);
     font-size: 12.5px;
@@ -230,8 +230,8 @@ function clearSearch() {
     font-size: 12.5px;
     font-weight: 700;
     color: #475569;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f6f4ef;
+    border: 1px solid #e7e3d9;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -239,15 +239,15 @@ function clearSearch() {
     transition: all 0.2s ease;
 
     &:hover {
-      background: #f1f5f9;
-      color: #0b1326;
-      border-color: #cbd5e1;
+      background: #f1efe8;
+      color: #1f2421;
+      border-color: #d8d3c6;
     }
 
     &.active {
-      background: #fdf2f6;
-      border-color: #fce7f3;
-      color: #df266a;
+      background: #e7ede8;
+      border-color: #e7ede8;
+      color: #274135;
     }
 
     .tab-count-badge {
@@ -258,12 +258,12 @@ function clearSearch() {
       border-radius: 999px;
 
       &.badge-slate {
-        background: #e2e8f0;
+        background: #e7e3d9;
         color: #475569;
       }
 
       &.badge-rose {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
       }
 
@@ -288,7 +288,7 @@ function clearSearch() {
     padding: 0 14px;
     border-radius: 9px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
     color: #475569;
     font-family: var(--font-headline, sans-serif);
     font-size: 12.5px;
@@ -300,9 +300,9 @@ function clearSearch() {
     transition: all 0.2s ease;
 
     &:hover:not(:disabled) {
-      border-color: #df266a;
-      color: #df266a;
-      background: #fdf2f6;
+      border-color: #274135;
+      color: #274135;
+      background: #e7ede8;
     }
 
     @media (max-width: 600px) {

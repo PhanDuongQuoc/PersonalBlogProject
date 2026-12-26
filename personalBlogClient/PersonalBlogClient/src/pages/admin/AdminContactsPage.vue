@@ -327,7 +327,7 @@ function getInitials(name: string): string {
 }
 
 function getAvatarColor(name: string): string {
-  const colors = ["#df266a", "#4f46e5", "#059669", "#d97706", "#0284c7", "#7c3aed"];
+  const colors = ["#274135", "#4f46e5", "#059669", "#d97706", "#0284c7", "#355246"];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -444,7 +444,7 @@ onUnmounted(() => {
 
   .stat-card {
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 14px;
     padding: 18px 20px;
     display: flex;
@@ -467,9 +467,9 @@ onUnmounted(() => {
       flex-shrink: 0;
 
       &.icon-rose {
-        background: rgba(223, 38, 106, 0.12);
-        color: #df266a;
-        border: 1px solid rgba(223, 38, 106, 0.25);
+        background: rgba(39, 65, 53, 0.12);
+        color: #274135;
+        border: 1px solid rgba(39, 65, 53, 0.25);
       }
       &.icon-indigo {
         background: rgba(99, 102, 241, 0.12);
@@ -482,9 +482,9 @@ onUnmounted(() => {
         border: 1px solid rgba(16, 185, 129, 0.25);
       }
       &.icon-slate {
-        background: var(--bg-surface-high, #f1f5f9);
+        background: var(--bg-surface-high, #f1efe8);
         color: var(--text-muted, #64748b);
-        border: 1px solid var(--border-hairline, #e2e8f0);
+        border: 1px solid var(--border-hairline, #e7e3d9);
       }
     }
 
@@ -496,7 +496,7 @@ onUnmounted(() => {
         font-family: var(--font-headline, sans-serif);
         font-size: 22px;
         font-weight: 800;
-        color: var(--text-primary, #0b1326);
+        color: var(--text-primary, #1f2421);
         line-height: 1.2;
       }
 
@@ -525,20 +525,20 @@ onUnmounted(() => {
   .custom-filter-select {
     height: 40px;
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     border-radius: 10px;
     padding: 0 14px;
     font-family: var(--font-headline, sans-serif);
     font-size: 13px;
     font-weight: 600;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
     outline: none;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:focus {
-      border-color: #df266a;
-      box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+      border-color: #274135;
+      box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
     }
   }
 }
@@ -548,7 +548,7 @@ onUnmounted(() => {
   height: 40px;
   border-radius: 10px;
   background: var(--bg-surface-low, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   color: var(--text-secondary, #64748b);
   display: flex;
   align-items: center;
@@ -557,8 +557,8 @@ onUnmounted(() => {
   transition: all 0.2s ease;
 
   &:hover {
-    color: #df266a;
-    border-color: #df266a;
+    color: #274135;
+    border-color: #274135;
   }
 }
 
@@ -598,7 +598,7 @@ onUnmounted(() => {
       font-family: var(--font-headline, sans-serif);
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -610,8 +610,8 @@ onUnmounted(() => {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #df266a;
-        box-shadow: 0 0 6px rgba(223, 38, 106, 0.8);
+        background: #274135;
+        box-shadow: 0 0 6px rgba(39, 65, 53, 0.8);
       }
     }
 
@@ -647,7 +647,7 @@ onUnmounted(() => {
 
     &.is-unread {
       font-weight: 800;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
     }
   }
 
@@ -687,8 +687,8 @@ onUnmounted(() => {
     border: 1px solid rgba(225, 29, 72, 0.3);
 
     .status-indicator-dot {
-      background: #df266a;
-      box-shadow: 0 0 6px rgba(223, 38, 106, 0.6);
+      background: #274135;
+      box-shadow: 0 0 6px rgba(39, 65, 53, 0.6);
     }
 
     &:hover {
@@ -726,16 +726,16 @@ onUnmounted(() => {
   }
 
   &.status-archived {
-    background: var(--bg-surface-high, #f1f5f9);
+    background: var(--bg-surface-high, #f1efe8);
     color: var(--text-muted, #64748b);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
 
     .status-indicator-dot {
       background: #94a3b8;
     }
 
     &:hover {
-      background: var(--bg-surface-highest, #e2e8f0);
+      background: var(--bg-surface-highest, #e7e3d9);
     }
   }
 }
@@ -758,7 +758,7 @@ onUnmounted(() => {
     height: 30px;
     border-radius: 8px;
     background: var(--bg-surface-low, #ffffff);
-    border: 1px solid var(--border-hairline, #e2e8f0);
+    border: 1px solid var(--border-hairline, #e7e3d9);
     color: var(--text-secondary, #64748b);
     display: inline-flex;
     align-items: center;

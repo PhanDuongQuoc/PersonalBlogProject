@@ -1,6 +1,9 @@
 <template>
   <div class="section-title-wrap">
-    <span class="section-eyebrow">{{ eyebrow }}</span>
+    <span class="section-eyebrow">
+      <span class="eyebrow-dash" aria-hidden="true"></span>
+      <span>{{ eyebrow }}</span>
+    </span>
     <h2 class="section-main-heading">{{ title }}</h2>
     <p v-if="description" class="section-desc">{{ description }}</p>
   </div>
@@ -16,31 +19,39 @@ defineProps<{ eyebrow: string; title: string; description?: string }>();
 }
 
 .section-eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  display: inline-block;
+  font-family: var(--font-body);
+  color: var(--accent-sage);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
+.eyebrow-dash {
+  width: 18px;
+  height: 1.5px;
+  background: var(--accent-sage);
+  border-radius: 2px;
+  display: inline-block;
+}
+
 .section-main-heading {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(1.85rem, 3.8vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 8px;
 }
 
 .section-desc {
   font-family: var(--font-body);
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.65;
   margin: 0;
   max-width: 620px;
 }

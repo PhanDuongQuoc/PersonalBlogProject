@@ -31,7 +31,7 @@
       <transition name="fade-loading">
         <div v-if="loading" class="table-loading-container">
           <div class="loading-spinner-box">
-            <q-spinner-tail color="pink-7" size="32px" />
+            <q-spinner-tail color="primary" size="32px" />
             <span class="loading-label">Đang tải dữ liệu...</span>
           </div>
         </div>
@@ -250,16 +250,16 @@ const paginationPages = computed<(number | string)[]>(() => {
       padding: 0 36px 0 38px;
       font-family: var(--font-body, sans-serif);
       font-size: 13.5px;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       border-radius: 10px;
       outline: none;
       transition: all 0.2s ease;
 
       &:focus {
-        border-color: #df266a;
-        box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+        border-color: #274135;
+        box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
       }
 
       &::placeholder {
@@ -273,7 +273,7 @@ const paginationPages = computed<(number | string)[]>(() => {
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: var(--bg-surface-high, #e2e8f0);
+      background: var(--bg-surface-high, #e7e3d9);
       border: none;
       color: var(--text-secondary, #64748b);
       display: flex;
@@ -282,8 +282,8 @@ const paginationPages = computed<(number | string)[]>(() => {
       cursor: pointer;
 
       &:hover {
-        background: var(--bg-surface-highest, #cbd5e1);
-        color: var(--text-primary, #0b1326);
+        background: var(--bg-surface-highest, #d8d3c6);
+        color: var(--text-primary, #1f2421);
       }
     }
   }
@@ -299,7 +299,7 @@ const paginationPages = computed<(number | string)[]>(() => {
 /* 2. Table Card (Full height flex) */
 .table-card {
   background: var(--bg-surface-lowest, #ffffff);
-  border: 1px solid var(--border-hairline, #e2e8f0);
+  border: 1px solid var(--border-hairline, #e7e3d9);
   border-radius: 14px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
   overflow: hidden;
@@ -360,7 +360,7 @@ const paginationPages = computed<(number | string)[]>(() => {
       position: sticky;
       top: 0;
       z-index: 2;
-      background: #df266a;
+      background: #274135;
       border-bottom: none;
       border-right: 1px solid rgba(255, 255, 255, 0.22);
       padding: 14px 18px;
@@ -381,7 +381,7 @@ const paginationPages = computed<(number | string)[]>(() => {
       transition: background 0.15s ease;
 
       &:hover {
-        background: rgba(223, 38, 106, 0.08);
+        background: rgba(39, 65, 53, 0.08);
       }
     }
 
@@ -390,7 +390,7 @@ const paginationPages = computed<(number | string)[]>(() => {
       color: var(--text-primary, #1e293b);
       vertical-align: middle;
       border-right: 1px solid var(--border-hairline, #eaeff3);
-      border-bottom: 1px solid var(--border-hairline, #e2e8f0);
+      border-bottom: 1px solid var(--border-hairline, #e7e3d9);
 
       &:last-child {
         border-right: none;
@@ -412,8 +412,8 @@ const paginationPages = computed<(number | string)[]>(() => {
     width: 64px;
     height: 64px;
     border-radius: 16px;
-    background: var(--bg-surface-low, #f8fafc);
-    border: 1px dashed var(--border-subtle, #cbd5e1);
+    background: var(--bg-surface-low, #f6f4ef);
+    border: 1px dashed var(--border-subtle, #d8d3c6);
     color: var(--text-muted, #94a3b8);
     display: flex;
     align-items: center;
@@ -425,7 +425,7 @@ const paginationPages = computed<(number | string)[]>(() => {
     font-family: var(--font-headline, sans-serif);
     font-size: 16px;
     font-weight: 700;
-    color: var(--text-primary, #0b1326);
+    color: var(--text-primary, #1f2421);
     margin-bottom: 6px;
   }
 
@@ -444,8 +444,8 @@ const paginationPages = computed<(number | string)[]>(() => {
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  background: var(--bg-surface-lowest, #f8fafc);
-  border-top: 1px solid var(--border-hairline, #e2e8f0);
+  background: var(--bg-surface-lowest, #f6f4ef);
+  border-top: 1px solid var(--border-hairline, #e7e3d9);
   flex-wrap: wrap;
   gap: 12px;
 
@@ -456,7 +456,7 @@ const paginationPages = computed<(number | string)[]>(() => {
 
     .text-highlight {
       font-weight: 700;
-      color: var(--text-primary, #0b1326);
+      color: var(--text-primary, #1f2421);
     }
   }
 
@@ -471,7 +471,7 @@ const paginationPages = computed<(number | string)[]>(() => {
       padding: 0 8px;
       border-radius: 8px;
       background: var(--bg-surface-low, #ffffff);
-      border: 1px solid var(--border-hairline, #e2e8f0);
+      border: 1px solid var(--border-hairline, #e7e3d9);
       color: var(--text-secondary, #475569);
       font-family: var(--font-mono, monospace);
       font-size: 12.5px;
@@ -484,17 +484,17 @@ const paginationPages = computed<(number | string)[]>(() => {
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 
       &:hover:not(:disabled):not(.active) {
-        border-color: #df266a;
-        color: #df266a;
-        background: rgba(223, 38, 106, 0.12);
+        border-color: #274135;
+        color: #274135;
+        background: rgba(39, 65, 53, 0.12);
         transform: translateY(-1px);
       }
 
       &.active {
-        background: #df266a;
+        background: #274135;
         color: #ffffff;
-        border-color: #df266a;
-        box-shadow: 0 4px 10px rgba(223, 38, 106, 0.28);
+        border-color: #274135;
+        box-shadow: 0 4px 10px rgba(39, 65, 53, 0.28);
       }
 
       &:disabled {

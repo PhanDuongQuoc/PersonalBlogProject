@@ -1,60 +1,98 @@
 <template>
   <q-layout view="hHh lpR fFf" class="auth-layout">
-    <!-- Ambient Background Lighting Orbs -->
+    <!-- Subtle Botanical Editorial Background Wash -->
     <div class="auth-bg-ambient" aria-hidden="true">
-      <div class="ambient-orb ambient-orb-1"></div>
-      <div class="ambient-orb ambient-orb-2"></div>
-      <div class="ambient-grid-overlay"></div>
+      <div class="ambient-wash ambient-wash-1"></div>
+      <div class="ambient-wash ambient-wash-2"></div>
+      <svg class="auth-botanical-accent" viewBox="0 0 260 220" fill="none">
+        <path d="M245 215 C 200 160, 165 110, 128 32" stroke="currentColor" stroke-width="1.3" opacity="0.28" />
+        <path d="M188 148 C 210 132, 226 112, 214 98 C 196 110, 186 128, 188 148 Z" fill="currentColor" opacity="0.12" />
+        <path d="M162 104 C 138 94, 120 104, 118 120 C 138 124, 152 116, 162 104 Z" fill="currentColor" opacity="0.14" />
+      </svg>
     </div>
 
-    <!-- Auth Absolute Top Header -->
+    <!-- Top Minimal Auth Header -->
     <header class="auth-header">
       <div class="auth-header-container">
         <router-link to="/home" class="brand" aria-label="PDQ Portfolio">
-          PDQ<span class="brand-suffix">Portfolio</span>
+          <span class="brand-monogram">PQ</span>
+          <span class="brand-name">Phan Dương Quốc</span>
         </router-link>
 
-        <router-link to="/" class="auth-back-btn">
-          <q-icon name="fa-solid fa-arrow-left" size="14px" />
-          <span>Về trang chủ</span>
-        </router-link>
+        <div class="auth-header-actions">
+          <!-- Sun / Moon Pill Switch -->
+          <button
+            type="button"
+            class="theme-pill-switch"
+            :class="{ 'is-dark': isDark }"
+            :aria-label="isDark ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'"
+            @click="toggleTheme"
+          >
+            <q-icon name="fa-regular fa-sun" size="12px" class="switch-ico" />
+            <span class="switch-thumb"></span>
+            <q-icon name="fa-regular fa-moon" size="12px" class="switch-ico" />
+          </button>
+
+          <router-link to="/home" class="auth-back-btn">
+            <q-icon name="fa-solid fa-arrow-left" size="13px" />
+            <span>Về trang chủ</span>
+          </router-link>
+        </div>
       </div>
     </header>
 
-    <!-- Main Page Container (Perfect Centering) -->
+    <!-- Main Centered Content -->
     <q-page-container class="auth-page-container">
       <router-view />
     </q-page-container>
 
-    <!-- Minimal Auth Absolute Bottom Footer -->
+    <!-- Minimal Bottom Footer -->
     <footer class="auth-footer">
       <div class="auth-footer-content">
-        <span>&copy; {{ currentYear }} PDQ Personal Blog. Bảo mật và quản trị hệ thống.</span>
+        <span>&copy; {{ currentYear }} Phan Dương Quốc · Cổng quản trị nội dung</span>
       </div>
     </footer>
   </q-layout>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 const currentYear = computed(() => new Date().getFullYear())
+const isDark = ref(false)
+
+const applyTheme = () => {
+  document.body.classList.toggle('portfolio-light', !isDark.value)
+  localStorage.setItem('portfolio-theme', isDark.value ? 'dark' : 'light')
+}
+
+const toggleTheme = () => {
+  isDark.value = !isDark.value
+  applyTheme()
+}
+
+if (typeof document !== 'undefined') {
+  isDark.value = localStorage.getItem('portfolio-theme') === 'dark'
+  document.body.classList.toggle('portfolio-light', !isDark.value)
+}
+
+onMounted(() => {
+  isDark.value = localStorage.getItem('portfolio-theme') === 'dark'
+  applyTheme()
+})
 </script>
 
 <style scoped lang="scss">
 .auth-layout {
-  height: 100vh;
   min-height: 100vh;
-  max-height: 100vh;
-  background-color: var(--bg-canvas, #060e20);
-  color: var(--text-primary, #dae2fd);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
 }
 
-/* Ambient Lighting & Grid Background */
 .auth-bg-ambient {
   position: absolute;
   inset: 0;
@@ -62,57 +100,45 @@ const currentYear = computed(() => new Date().getFullYear())
   z-index: 0;
   overflow: hidden;
 
-  .ambient-orb {
+  .ambient-wash {
     position: absolute;
     border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.18;
-    animation: orb-float 12s ease-in-out infinite alternate;
+    filter: blur(90px);
+    opacity: 0.55;
   }
 
-  .ambient-orb-1 {
-    width: 480px;
-    height: 480px;
-    top: -100px;
-    left: 15%;
-    background: radial-gradient(circle, #df266a 0%, rgba(223, 38, 106, 0) 70%);
+  .ambient-wash-1 {
+    width: 440px;
+    height: 440px;
+    top: -140px;
+    right: -80px;
+    background: var(--accent-primary-container);
   }
 
-  .ambient-orb-2 {
-    width: 520px;
-    height: 520px;
-    bottom: -100px;
-    right: 15%;
-    background: radial-gradient(circle, #6366f1 0%, rgba(99, 102, 241, 0) 70%);
-    animation-delay: -6s;
+  .ambient-wash-2 {
+    width: 380px;
+    height: 380px;
+    bottom: -140px;
+    left: -80px;
+    background: var(--accent-primary-container);
+    opacity: 0.4;
   }
 
-  .ambient-grid-overlay {
+  .auth-botanical-accent {
     position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(248, 250, 252, 0.06) 1px, transparent 1px);
-    background-size: 32px 32px;
-    opacity: 0.8;
+    bottom: 0;
+    right: 0;
+    width: 240px;
+    height: 200px;
+    color: var(--accent-sage);
   }
 }
 
-@keyframes orb-float {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(30px, 40px) scale(1.08);
-  }
-}
-
-/* Fixed Floating Header */
+/* Header */
 .auth-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 20;
-  padding: 16px 28px;
+  padding: 18px clamp(18px, 4vw, 40px);
   width: 100%;
 
   .auth-header-container {
@@ -121,108 +147,128 @@ const currentYear = computed(() => new Date().getFullYear())
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
 
-  /* Brand matching PortfolioHeader */
   .brand {
-    font-family: var(--font-headline, sans-serif);
-    color: #df266a;
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
     text-decoration: none;
+  }
+
+  .brand-monogram {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .auth-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .theme-pill-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-high);
+    border: 1px solid var(--border-subtle);
+    padding: 0 7px;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    transition: opacity 0.2s ease;
+    justify-content: space-between;
+    cursor: pointer;
+    color: var(--text-muted);
 
-    &:hover {
-      opacity: 0.9;
+    .switch-ico {
+      position: relative;
+      z-index: 1;
     }
-  }
 
-  .brand-suffix {
-    color: var(--text-primary, #dae2fd);
-    font-weight: 600;
-    font-size: 1.25rem;
-    letter-spacing: -0.03em;
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      transition: transform 0.22s ease;
+    }
+
+    &.is-dark .switch-thumb {
+      transform: translateX(24px);
+    }
   }
 
   .auth-back-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-headline, sans-serif);
-    font-size: 12.5px;
+    gap: 7px;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--text-primary, #dae2fd);
+    color: var(--text-primary);
     text-decoration: none;
     padding: 7px 16px;
-    border-radius: 9999px;
-    background: var(--bg-surface-container, #131b2e);
-    border: 1px solid var(--border-subtle, rgba(248, 250, 252, 0.1));
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s ease;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
 
     &:hover {
-      color: #df266a;
-      border-color: #df266a;
-      background: var(--accent-primary-container, rgba(223, 38, 106, 0.15));
-      transform: translateX(-2px);
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-container);
     }
   }
 }
 
-/* Page Container — Full Screen Center without Scrollbar */
 .auth-page-container {
   position: relative;
   z-index: 10;
-  width: 100%;
-  height: 100vh;
-  min-height: 100vh;
-  max-height: 100vh;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   padding: 0 !important;
 }
 
-/* Fixed Floating Footer */
 .auth-footer {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 20;
-  padding: 12px 20px;
+  padding: 14px 20px;
   text-align: center;
-  pointer-events: none;
 
   .auth-footer-content {
-    font-family: var(--font-body, sans-serif);
-    font-size: 11.5px;
-    color: var(--text-muted, #64748b);
-    max-width: 1200px;
-    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--text-muted);
   }
 }
 
 @media (max-width: 600px) {
   .auth-header {
-    padding: 12px 16px;
-
+    .brand-name,
     .auth-back-btn span {
       display: none;
     }
 
     .auth-back-btn {
-      padding: 6px;
+      padding: 8px 10px;
     }
-  }
-
-  .auth-footer {
-    padding: 8px 12px;
   }
 }
 </style>

@@ -106,7 +106,7 @@ function formatNumber(num: number): string {
 
 .stat-kpi-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 16px;
   padding: 18px 20px;
   box-shadow: 0 4px 18px rgba(11, 19, 38, 0.03);
@@ -126,7 +126,7 @@ function formatNumber(num: number): string {
     height: 3px;
   }
 
-  &.card-rose::before { background: linear-gradient(90deg, #df266a, #f43f5e); }
+  &.card-rose::before { background: linear-gradient(90deg, #274135, #f43f5e); }
   &.card-indigo::before { background: linear-gradient(90deg, #4f46e5, #6366f1); }
   &.card-emerald::before { background: linear-gradient(90deg, #10b981, #059669); }
   &.card-amber::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
@@ -134,7 +134,7 @@ function formatNumber(num: number): string {
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(11, 19, 38, 0.07);
-    border-color: #cbd5e1;
+    border-color: #d8d3c6;
   }
 
   .card-kpi-top {
@@ -151,7 +151,7 @@ function formatNumber(num: number): string {
       align-items: center;
       justify-content: center;
 
-      &.icon-rose { background: #fdf2f6; color: #df266a; border: 1px solid #fce7f3; }
+      &.icon-rose { background: #e7ede8; color: #274135; border: 1px solid #e7ede8; }
       &.icon-indigo { background: #eef2ff; color: #4f46e5; border: 1px solid #e0e7ff; }
       &.icon-emerald { background: #ecfdf5; color: #10b981; border: 1px solid #d1fae5; }
       &.icon-amber { background: #fffbeb; color: #f59e0b; border: 1px solid #fef3c7; }
@@ -193,7 +193,7 @@ function formatNumber(num: number): string {
       font-family: var(--font-headline, sans-serif);
       font-size: 26px;
       font-weight: 800;
-      color: #0b1326;
+      color: #1f2421;
       line-height: 1.1;
       margin-bottom: 4px;
       letter-spacing: -0.02em;

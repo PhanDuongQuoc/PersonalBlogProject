@@ -112,22 +112,20 @@ const getSkillIcon = (skill: PublicAboutSkill): string => {
 }
 
 .section-eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  color: var(--accent-sage);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .section-heading {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin: 8px 0 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 6px 0 0;
 }
 
 .category-tabs {
@@ -138,19 +136,19 @@ const getSkillIcon = (skill: PublicAboutSkill): string => {
 }
 
 .tab-btn {
-  font-family: var(--font-headline);
-  background: var(--bg-surface-low);
+  font-family: var(--font-body);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 500;
   padding: 6px 14px;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 
   &:hover {
-    background: var(--bg-surface-high);
+    border-color: var(--accent-sage);
     color: var(--text-primary);
   }
 
@@ -158,31 +156,25 @@ const getSkillIcon = (skill: PublicAboutSkill): string => {
     background: var(--accent-primary);
     border-color: var(--accent-primary);
     color: var(--accent-on-primary);
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .skill-card {
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 22px;
+  gap: 10px;
+  padding: 18px 20px;
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    border-color: rgba(223, 38, 106, 0.35);
-    transform: translateY(-2px);
-  }
 }
 
 .skill-top {
@@ -198,31 +190,30 @@ const getSkillIcon = (skill: PublicAboutSkill): string => {
 }
 
 .skill-icon {
-  color: var(--accent-primary);
+  color: var(--accent-sage);
 }
 
 .skill-title {
-  font-family: var(--font-headline);
+  font-family: var(--font-body);
   color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 600;
 }
 
 .skill-percent {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-sage);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .skill-category-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 0.76rem;
+  font-weight: 500;
   margin-top: -4px;
-  text-transform: uppercase;
 }
 
 .skill-progress-bg {

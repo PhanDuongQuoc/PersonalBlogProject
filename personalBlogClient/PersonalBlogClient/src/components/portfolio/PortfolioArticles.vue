@@ -1,76 +1,53 @@
 <template>
-  <div v-if="posts.length" class="writing-showcase-wrapper">
-    <!-- 1. Lead Featured Essay Card -->
-    <article v-if="posts[0]" class="lead-feature-card">
-      <router-link :to="`/posts/${posts[0].slug}`" class="lead-media-column">
-        <div class="lead-visual-frame">
-          <img v-if="getThumbnailUrl(posts[0].thumbnailUrl)" :src="getThumbnailUrl(posts[0].thumbnailUrl)!"
-            :alt="posts[0].title" class="lead-thumbnail" />
-          <div v-else class="lead-fallback-graphic">
-            <q-icon name="fa-solid fa-code" size="40px" class="graphic-icon" />
+  <div v-if="posts.length" class="featured-works-grid">
+    <article
+      v-for="post in posts"
+      :key="post.id"
+      class="work-card"
+    >
+      <router-link :to="`/posts/${post.slug}`" class="work-thumb-link">
+        <div class="work-thumb-frame">
+          <img
+            v-if="getThumbnailUrl(post.thumbnailUrl)"
+            :src="getThumbnailUrl(post.thumbnailUrl)!"
+            :alt="post.title"
+            class="work-thumb-img"
+            loading="lazy"
+          />
+          <div v-else class="work-thumb-fallback">
+            <q-icon name="fa-regular fa-newspaper" size="26px" />
           </div>
-
-          <span class="lead-category-badge">{{ posts[0].category }}</span>
+          <span class="work-cat-badge">{{ post.category }}</span>
         </div>
       </router-link>
 
-      <div class="lead-info-column">
-        <div class="lead-meta-row">
-          <span class="lead-meta-kicker">FEATURED ESSAY</span>
-          <span class="meta-dot">/</span>
-          <span class="lead-date">{{ formatDate(posts[0].publishedAt) }}</span>
-        </div>
-
-        <h3 class="lead-headline">
-          <router-link :to="`/posts/${posts[0].slug}`" class="headline-link">
-            {{ posts[0].title }}
+      <div class="work-card-body">
+        <h3 class="work-title">
+          <router-link :to="`/posts/${post.slug}`" class="work-title-link">
+            {{ post.title }}
           </router-link>
         </h3>
 
-        <p class="lead-excerpt">
-          {{ posts[0].excerpt || text.readLatest }}
+        <p class="work-excerpt">
+          {{ post.excerpt || text.readLatest }}
         </p>
 
-        <div class="lead-action-row">
-          <router-link :to="`/posts/${posts[0].slug}`" class="read-essay-btn">
-            <span>{{ text.viewPosts }}</span>
-            <q-icon name="fa-solid fa-arrow-right" size="13px" class="btn-arrow" />
+        <div class="work-card-footer">
+          <span class="work-date">{{ formatDate(post.publishedAt) }}</span>
+          <router-link
+            :to="`/posts/${post.slug}`"
+            class="work-arrow-link"
+            :aria-label="`${text.readArticle}: ${post.title}`"
+          >
+            <q-icon name="fa-solid fa-arrow-right" size="12px" />
           </router-link>
         </div>
       </div>
     </article>
-
-    <!-- 2. Secondary Editorial Notes Grid -->
-    <div v-if="posts.length > 1" class="secondary-articles-grid">
-      <article v-for="post in posts.slice(1)" :key="post.id" class="secondary-article-card">
-        <div class="secondary-card-meta">
-          <span class="secondary-category">{{ post.category }}</span>
-          <span class="meta-dot">/</span>
-          <span class="secondary-date">{{ formatDate(post.publishedAt) }}</span>
-        </div>
-
-        <h4 class="secondary-headline">
-          <router-link :to="`/posts/${post.slug}`" class="secondary-title-link">
-            {{ post.title }}
-          </router-link>
-        </h4>
-
-        <p class="secondary-excerpt">
-          {{ post.excerpt || text.readLatest }}
-        </p>
-
-        <div class="secondary-footer">
-          <router-link :to="`/posts/${post.slug}`" class="secondary-read-link">
-            <span>{{ text.readArticle || 'Read note' }}</span>
-            <q-icon name="fa-solid fa-arrow-right" size="12px" class="card-arrow" />
-          </router-link>
-        </div>
-      </article>
-    </div>
   </div>
 
   <div v-else class="empty-writing-state">
-    <q-icon name="fa-solid fa-pen-to-square" size="32px" />
+    <q-icon name="fa-regular fa-pen-to-square" size="28px" />
     <p>{{ text.articlesPreparing }}</p>
   </div>
 </template>
@@ -85,10 +62,10 @@ const { locale, text } = usePortfolioLocale();
 const formatDate = (date: string | null) =>
   date
     ? new Intl.DateTimeFormat(locale.value === 'vi' ? 'vi-VN' : 'en', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    }).format(new Date(date))
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      }).format(new Date(date))
     : text.value.recent;
 
 const getThumbnailUrl = (thumbnail: string | null | undefined): string | null => {
@@ -106,302 +83,170 @@ const getThumbnailUrl = (thumbnail: string | null | undefined): string | null =>
     return null;
   }
 };
-
 </script>
 
 <style scoped lang="scss">
-.writing-showcase-wrapper {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-/* 1. Lead Featured Post */
-.lead-feature-card {
+.featured-works-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1.2fr;
-  gap: 36px;
-  align-items: center;
-  background: var(--bg-surface-low);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-xl);
-  padding: 24px;
-  box-shadow: var(--shadow-card);
-  transition: all 0.3s ease;
-
-  &:hover {
-    border-color: rgba(223, 38, 106, 0.35);
-    box-shadow: var(--shadow-card-hover);
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.lead-media-column {
-  display: block;
-  text-decoration: none;
-}
-
-.lead-visual-frame {
-  position: relative;
-  width: 100%;
-  height: 240px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--bg-surface-lowest);
-}
-
-.lead-thumbnail {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-
-  .lead-feature-card:hover & {
-    transform: scale(1.03);
-  }
-}
-
-.lead-fallback-graphic {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--bg-surface-lowest), var(--bg-surface-container));
-  color: var(--accent-primary);
-}
-
-.lead-category-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  font-family: var(--font-mono);
-  background: rgba(11, 19, 38, 0.85);
-  backdrop-filter: blur(8px);
-  color: var(--accent-primary);
-  border: 1px solid rgba(223, 38, 106, 0.3);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  text-transform: uppercase;
-}
-
-.lead-info-column {
+.work-card {
   display: flex;
   flex-direction: column;
-}
-
-.lead-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  margin-bottom: 12px;
-}
-
-.lead-meta-kicker {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent-primary);
-}
-
-.meta-dot {
-  color: var(--text-muted);
-}
-
-.lead-date {
-  color: var(--text-secondary);
-}
-
-.lead-headline {
-  font-family: var(--font-headline);
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-  font-weight: 800;
-  line-height: 1.25;
-  margin: 0 0 14px;
-  letter-spacing: -0.02em;
-}
-
-.headline-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--accent-primary);
-  }
-}
-
-.lead-excerpt {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  margin: 0 0 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.lead-action-row {
-  display: flex;
-}
-
-.read-essay-btn {
-  font-family: var(--font-headline);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--accent-primary);
-  text-decoration: none;
-  transition: all 0.2s ease;
-
-  .btn-arrow {
-    transition: transform 0.2s ease;
-  }
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    color: var(--accent-primary-hover);
+    border-color: var(--accent-sage);
+    box-shadow: var(--shadow-card-hover);
 
-    .btn-arrow {
-      transform: translateX(4px);
+    .work-title-link {
+      color: var(--accent-sage);
     }
-  }
-}
 
-/* 2. Secondary Articles Grid */
-.secondary-articles-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 20px;
-}
-
-.secondary-article-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-surface-low);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  box-shadow: var(--shadow-card);
-  transition: all 0.25s ease;
-
-  &:hover {
-    border-color: rgba(223, 38, 106, 0.3);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card-hover);
-  }
-}
-
-.secondary-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  margin-bottom: 10px;
-}
-
-.secondary-category {
-  color: var(--accent-primary);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.secondary-date {
-  color: var(--text-muted);
-}
-
-.secondary-headline {
-  font-family: var(--font-headline);
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.35;
-  margin: 0 0 10px;
-  letter-spacing: -0.015em;
-}
-
-.secondary-title-link {
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: var(--accent-primary);
-  }
-}
-
-.secondary-excerpt {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin: 0 0 16px;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.secondary-footer {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.secondary-read-link {
-  font-family: var(--font-headline);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: all 0.2s ease;
-
-  .card-arrow {
-    transition: transform 0.2s ease;
-  }
-
-  &:hover {
-    color: var(--accent-primary);
-
-    .card-arrow {
+    .work-arrow-link {
+      color: var(--accent-primary);
       transform: translateX(3px);
     }
   }
 }
 
-/* Empty State */
+.work-thumb-link {
+  display: block;
+  padding: 9px 9px 0;
+  text-decoration: none;
+}
+
+.work-thumb-frame {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface-high);
+}
+
+.work-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, var(--accent-primary-container), var(--bg-surface-high));
+  color: var(--accent-sage);
+}
+
+.work-cat-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(31, 36, 33, 0.72);
+  backdrop-filter: blur(6px);
+  color: #fcfbf8;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  max-width: calc(100% - 20px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.work-card-body {
+  padding: 14px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.work-title {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+.work-title-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.18s ease;
+}
+
+.work-excerpt {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.work-date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.work-arrow-link {
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
 .empty-writing-state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 48px 20px;
+  padding: 40px 20px;
   color: var(--text-muted);
-  gap: 12px;
+  gap: 10px;
   text-align: center;
 }
 
-@media (max-width: 860px) {
-  .lead-feature-card {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 18px;
+@media (max-width: 1280px) {
+  .featured-works-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .lead-visual-frame {
-    height: clamp(180px, 45vw, 220px);
+@media (max-width: 640px) {
+  .featured-works-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>

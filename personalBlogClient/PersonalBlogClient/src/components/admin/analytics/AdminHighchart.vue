@@ -1,7 +1,7 @@
 <template>
   <div class="admin-highchart-wrapper">
     <div v-if="loading" class="chart-loading-overlay">
-      <q-spinner-tail color="pink-7" size="32px" />
+      <q-spinner-tail color="primary" size="32px" />
       <span class="loading-text">Đang tải biểu đồ...</span>
     </div>
     <div ref="chartContainer" class="chart-container" :style="{ height: height || '340px' }"></div>
@@ -54,15 +54,15 @@ function getBaseThemeOptions(): Highcharts.Options {
         opacity: 1
       },
       labelStyle: {
-        color: dark ? "#dae2fd" : "#0b1326",
+        color: dark ? "#dae2fd" : "#1f2421",
         fontFamily: "var(--font-headline, sans-serif)",
         fontSize: "13px",
         fontWeight: "600"
       }
     },
     tooltip: {
-      backgroundColor: dark ? "#0b1326" : "#ffffff",
-      borderColor: dark ? "rgba(248, 250, 252, 0.15)" : "#e2e8f0",
+      backgroundColor: dark ? "#1f2421" : "#ffffff",
+      borderColor: dark ? "rgba(248, 250, 252, 0.15)" : "#e7e3d9",
       borderRadius: 10,
       shadow: {
         color: dark ? "rgba(0, 0, 0, 0.6)" : "rgba(11, 19, 38, 0.08)",
@@ -72,14 +72,14 @@ function getBaseThemeOptions(): Highcharts.Options {
         width: 12
       },
       style: {
-        color: dark ? "#dae2fd" : "#0b1326",
+        color: dark ? "#dae2fd" : "#1f2421",
         fontSize: "12.5px",
         fontFamily: "var(--font-body, 'Plus Jakarta Sans', sans-serif)"
       }
     },
     xAxis: {
-      lineColor: dark ? "rgba(248, 250, 252, 0.12)" : "#e2e8f0",
-      tickColor: dark ? "rgba(248, 250, 252, 0.12)" : "#e2e8f0",
+      lineColor: dark ? "rgba(248, 250, 252, 0.12)" : "#e7e3d9",
+      tickColor: dark ? "rgba(248, 250, 252, 0.12)" : "#e7e3d9",
       labels: {
         style: {
           color: dark ? "#94a3b8" : "#64748b",
@@ -89,7 +89,7 @@ function getBaseThemeOptions(): Highcharts.Options {
       }
     },
     yAxis: {
-      gridLineColor: dark ? "rgba(248, 250, 252, 0.06)" : "#f1f5f9",
+      gridLineColor: dark ? "rgba(248, 250, 252, 0.06)" : "#f1efe8",
       gridLineDashStyle: "Solid",
       title: {
         text: undefined
@@ -109,7 +109,7 @@ function getBaseThemeOptions(): Highcharts.Options {
         fontSize: "12px"
       },
       itemHoverStyle: {
-        color: "#df266a"
+        color: "#274135"
       }
     }
   };
@@ -211,7 +211,7 @@ defineExpose({
 .chart-loading-overlay {
   position: absolute;
   inset: 0;
-  background: var(--bg-surface-lowest, #060e20);
+  background: var(--bg-surface-lowest, #131816);
   backdrop-filter: blur(4px);
   z-index: 5;
   display: flex;

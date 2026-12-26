@@ -10,9 +10,8 @@
           to="/contact"
           class="cta-primary-btn"
         >
-          <q-icon name="fa-solid fa-envelope" size="15px" />
+          <q-icon name="fa-regular fa-envelope" size="14px" />
           <span>{{ text.sayHello }}</span>
-          <q-icon name="fa-solid fa-arrow-right" size="14px" class="btn-arrow" />
         </router-link>
 
         <a
@@ -48,100 +47,86 @@ const { text } = usePortfolioLocale();
 
 .cta-card {
   align-items: center;
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-xl);
+  border-radius: 22px;
   display: flex;
   flex-direction: column;
-  padding: 56px 36px;
+  padding: 48px 32px;
   text-align: center;
   box-shadow: var(--shadow-card);
 }
 
 .cta-eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  color: var(--accent-sage);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .cta-title {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  margin: 12px 0 10px;
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 10px 0 10px;
 }
 
 .cta-desc {
   font-family: var(--font-body);
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.6;
-  margin: 0 0 32px;
+  margin: 0 0 28px;
   max-width: 520px;
 }
 
 .cta-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   justify-content: center;
 }
 
 .cta-primary-btn {
-  font-family: var(--font-headline);
+  font-family: var(--font-body);
   align-items: center;
   background: var(--accent-primary);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--accent-on-primary);
-  display: inline-flex;
-  font-size: 0.88rem;
-  font-weight: 700;
-  gap: 8px;
-  padding: 11px 26px;
-  text-decoration: none;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-
-  .btn-arrow {
-    transition: transform 0.2s ease;
-  }
-
-  &:hover {
-    background: var(--accent-primary-hover);
-    box-shadow: 0 6px 20px rgba(223, 38, 106, 0.3);
-    transform: translateY(-2px);
-
-    .btn-arrow {
-      transform: translateX(4px);
-    }
-  }
-}
-
-.cta-secondary-btn {
-  font-family: var(--font-headline);
-  align-items: center;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
   display: inline-flex;
   font-size: 0.88rem;
   font-weight: 600;
   gap: 8px;
-  padding: 11px 22px;
+  padding: 11px 24px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease;
+
+  &:hover {
+    background: var(--accent-primary-hover);
+  }
+}
+
+.cta-secondary-btn {
+  font-family: var(--font-body);
+  align-items: center;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--text-primary);
+  display: inline-flex;
+  font-size: 0.88rem;
+  font-weight: 500;
+  gap: 8px;
+  padding: 10px 22px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 
   &:hover {
     border-color: var(--accent-primary);
-    color: var(--accent-primary);
-    background: rgba(255, 255, 255, 0.03);
-    transform: translateY(-2px);
+    background: var(--accent-primary-container);
   }
 }
 

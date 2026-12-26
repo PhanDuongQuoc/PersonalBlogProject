@@ -230,7 +230,7 @@ function getInitials(name: string): string {
 }
 
 function getAvatarColor(name: string): string {
-  const colors = ["#df266a", "#4f46e5", "#059669", "#d97706", "#0284c7", "#7c3aed"];
+  const colors = ["#274135", "#4f46e5", "#059669", "#d97706", "#0284c7", "#355246"];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -289,8 +289,8 @@ function formatDate(dateStr?: string | null): string {
 /* 1. Header */
 .modal-header {
   padding: 18px 22px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border-bottom: 1px solid #e7e3d9;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -319,7 +319,7 @@ function formatDate(dateStr?: string | null): string {
       font-family: var(--font-headline, sans-serif);
       font-size: 16px;
       font-weight: 700;
-      color: #0b1326;
+      color: #1f2421;
       margin: 0 0 2px;
     }
 
@@ -338,7 +338,7 @@ function formatDate(dateStr?: string | null): string {
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e7e3d9;
       background: #ffffff;
       color: #64748b;
       display: flex;
@@ -370,8 +370,8 @@ function formatDate(dateStr?: string | null): string {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border: 1px solid #e7e3d9;
   border-radius: 10px;
   padding: 12px 14px;
 
@@ -394,7 +394,7 @@ function formatDate(dateStr?: string | null): string {
 
 .message-content-box {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e3d9;
   border-radius: 12px;
   padding: 14px 16px;
 
@@ -412,8 +412,8 @@ function formatDate(dateStr?: string | null): string {
     }
 
     .btn-copy-msg {
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #f1efe8;
+      border: 1px solid #e7e3d9;
       border-radius: 6px;
       padding: 3px 8px;
       font-size: 11px;
@@ -425,21 +425,21 @@ function formatDate(dateStr?: string | null): string {
       transition: all 0.2s ease;
 
       &:hover {
-        background: #e2e8f0;
-        color: #0b1326;
+        background: #e7e3d9;
+        color: #1f2421;
       }
     }
   }
 
   .content-text {
     font-size: 13.5px;
-    color: #0b1326;
+    color: #1f2421;
     line-height: 1.6;
     white-space: pre-wrap;
-    background: #f8fafc;
+    background: #f6f4ef;
     border-radius: 8px;
     padding: 12px;
-    border: 1px dashed #cbd5e1;
+    border: 1px dashed #d8d3c6;
   }
 }
 
@@ -447,7 +447,7 @@ function formatDate(dateStr?: string | null): string {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #f1efe8;
   padding-top: 14px;
 
   .control-label {
@@ -469,41 +469,41 @@ function formatDate(dateStr?: string | null): string {
       font-family: var(--font-headline, sans-serif);
       font-size: 12px;
       font-weight: 700;
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
+      border: 1px solid #e7e3d9;
+      background: #f6f4ef;
       color: #475569;
       cursor: pointer;
       transition: all 0.2s ease;
 
       &:hover {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
+        background: #f1efe8;
+        border-color: #d8d3c6;
       }
 
       &.active {
-        background: #fdf2f6;
-        border-color: #df266a;
-        color: #df266a;
+        background: #e7ede8;
+        border-color: #274135;
+        color: #274135;
       }
     }
   }
 
   .note-textarea {
     width: 100%;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #f6f4ef;
+    border: 1px solid #e7e3d9;
     border-radius: 8px;
     padding: 8px 12px;
     font-size: 12.5px;
-    color: #0b1326;
+    color: #1f2421;
     outline: none;
     resize: vertical;
     transition: all 0.2s ease;
 
     &:focus {
       background: #ffffff;
-      border-color: #df266a;
-      box-shadow: 0 0 0 3px rgba(223, 38, 106, 0.1);
+      border-color: #274135;
+      box-shadow: 0 0 0 3px rgba(39, 65, 53, 0.1);
     }
   }
 }
@@ -511,8 +511,8 @@ function formatDate(dateStr?: string | null): string {
 /* 3. Footer */
 .modal-footer {
   padding: 14px 22px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #f6f4ef;
+  border-top: 1px solid #e7e3d9;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -546,7 +546,7 @@ function formatDate(dateStr?: string | null): string {
     .btn-action-email-reply {
       height: 36px;
       padding: 0 16px;
-      background: #0b1326;
+      background: #1f2421;
       border: none;
       border-radius: 8px;
       color: #ffffff;
@@ -568,7 +568,7 @@ function formatDate(dateStr?: string | null): string {
     .btn-action-save {
       height: 36px;
       padding: 0 16px;
-      background: #df266a;
+      background: #274135;
       border: none;
       border-radius: 8px;
       color: #ffffff;
@@ -579,11 +579,11 @@ function formatDate(dateStr?: string | null): string {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(223, 38, 106, 0.25);
+      box-shadow: 0 4px 12px rgba(39, 65, 53, 0.25);
       transition: all 0.2s ease;
 
       &:hover:not(:disabled) {
-        background: #be185d;
+        background: #1d3329;
         transform: translateY(-1px);
       }
 
@@ -606,15 +606,15 @@ function formatDate(dateStr?: string | null): string {
   align-items: center;
 
   &.badge-unread {
-    background: #fdf2f6;
-    color: #df266a;
-    border: 1px solid #fce7f3;
+    background: #e7ede8;
+    color: #274135;
+    border: 1px solid #e7ede8;
   }
 
   &.badge-read {
-    background: #f1f5f9;
+    background: #f1efe8;
     color: #475569;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
   }
 
   &.badge-replied {
@@ -624,9 +624,9 @@ function formatDate(dateStr?: string | null): string {
   }
 
   &.badge-archived {
-    background: #f8fafc;
+    background: #f6f4ef;
     color: #94a3b8;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e7e3d9;
   }
 }
 </style>
