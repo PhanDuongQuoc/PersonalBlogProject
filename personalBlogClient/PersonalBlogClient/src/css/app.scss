@@ -4,9 +4,10 @@
 
 :root {
   /* Fonts */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-headline: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-display: 'Lora', Georgia, serif;
+  --font-headline: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Dark Theme Tokens (Default) */
@@ -421,6 +422,134 @@ body.portfolio-light {
   font-family: var(--font-headline, sans-serif) !important;
   font-size: 13.5px !important;
   font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   USER PORTFOLIO SHELL — WARM BOTANICAL EDITORIAL TOKENS (Scoped to User UI)
+   Applied on body.portfolio-user-surface so portaled Quasar dialogs/menus,
+   spinners, btn-toggles, and pagination inherit the exact theme (Admin stays untouched)
+   ========================================================================== */
+
+/* Light Mode (Default for User Portfolio — Warm Linen & Forest Pine) */
+body.portfolio-user-surface.portfolio-light,
+body.portfolio-light .portfolio-layout,
+body.portfolio-light .pdq-ai-chat-widget {
+  --q-primary: #274135;
+  --q-secondary: #4a6b5d;
+  --q-accent: #4a6b5d;
+
+  --bg-canvas: #f6f4ef;
+  --bg-surface: #fcfbf8;
+  --bg-surface-lowest: #f0ede6;
+  --bg-surface-low: #ffffff;
+  --bg-surface-container: #ffffff;
+  --bg-surface-high: #f1efe8;
+  --bg-surface-highest: #e7ede8;
+
+  --text-primary: #1f2421;
+  --text-secondary: #535c56;
+  --text-muted: #7b847e;
+
+  --accent-primary: #274135;
+  --accent-primary-hover: #1d3329;
+  --accent-on-primary: #fcfbf8;
+  --accent-primary-container: #e7ede8;
+  --accent-sage: #4a6b5d;
+
+  --accent-secondary: #4a6b5d;
+  --accent-secondary-container: #edf1ec;
+  --accent-secondary-border: #d5dfd7;
+  --accent-secondary-text: #355246;
+
+  --border-hairline: #e7e3d9;
+  --border-subtle: #d8d3c6;
+  --border-active: #274135;
+
+  --shadow-card: 0 2px 10px rgba(31, 36, 33, 0.04);
+  --shadow-card-hover: 0 8px 22px rgba(31, 36, 33, 0.07);
+
+  --glass-header-bg: rgba(246, 244, 239, 0.9);
+  --glass-header-border: #e7e3d9;
+}
+
+body.portfolio-user-surface.portfolio-light {
+  background: #f6f4ef !important;
+  color: #1f2421;
+}
+
+/* Dark Mode for User Portfolio — Deep Forest Charcoal & Soft Sage */
+body.portfolio-user-surface:not(.portfolio-light),
+body:not(.portfolio-light) .portfolio-layout,
+body:not(.portfolio-light) .pdq-ai-chat-widget {
+  --q-primary: #3b6350;
+  --q-secondary: #8eb69b;
+  --q-accent: #8eb69b;
+
+  --bg-canvas: #131816;
+  --bg-surface: #181f1c;
+  --bg-surface-lowest: #101513;
+  --bg-surface-low: #1c2420;
+  --bg-surface-container: #1f2824;
+  --bg-surface-high: #242f2a;
+  --bg-surface-highest: #2c3933;
+
+  --text-primary: #f0eee9;
+  --text-secondary: #b1bab4;
+  --text-muted: #828e86;
+
+  --accent-primary: #3b6350;
+  --accent-primary-hover: #487861;
+  --accent-on-primary: #f6f8f6;
+  --accent-primary-container: rgba(142, 182, 155, 0.14);
+  --accent-sage: #8eb69b;
+
+  --accent-secondary: #8eb69b;
+  --accent-secondary-container: rgba(142, 182, 155, 0.12);
+  --accent-secondary-border: rgba(142, 182, 155, 0.24);
+  --accent-secondary-text: #a9ccb4;
+
+  --border-hairline: rgba(240, 238, 233, 0.09);
+  --border-subtle: rgba(240, 238, 233, 0.15);
+  --border-active: #8eb69b;
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 8px 22px rgba(0, 0, 0, 0.34);
+
+  --glass-header-bg: rgba(19, 24, 22, 0.9);
+  --glass-header-border: rgba(240, 238, 233, 0.09);
+}
+
+body.portfolio-user-surface:not(.portfolio-light) {
+  background: #131816 !important;
+  color: #f0eee9;
+}
+
+body.portfolio-user-surface {
+  .editorial-swal-btn-confirm {
+    background: var(--accent-primary) !important;
+    box-shadow: none !important;
+
+    &:hover {
+      background: var(--accent-primary-hover) !important;
+    }
+  }
+}
+
+/* Flush full-height mobile/iPad drawer dialog without Quasar 24px gap */
+.portfolio-mobile-drawer-dialog .q-dialog__inner {
+  padding: 0 !important;
+}
+
+.portfolio-layout {
+  background: var(--bg-canvas) !important;
+  color: var(--text-primary);
+
+  .q-page-container,
+  .portfolio-page {
+    background: var(--bg-canvas) !important;
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary);
+  }
 }
 
 /* Import Admin Dark Mode Styles */

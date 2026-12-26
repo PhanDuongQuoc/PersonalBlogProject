@@ -130,31 +130,29 @@ const splitTechs = (techString: string): string[] => {
 }
 
 .section-eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  color: var(--accent-sage);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .section-heading {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin: 8px 0 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 6px 0 0;
 }
 
 .timeline-track {
-  border-left: 2px solid var(--border-hairline);
+  border-left: 1.5px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-left: 12px;
-  padding-left: 28px;
+  gap: 24px;
+  margin-left: 10px;
+  padding-left: 26px;
   position: relative;
 }
 
@@ -164,52 +162,45 @@ const splitTechs = (techString: string): string[] => {
 
 .item-bullet {
   background: var(--bg-canvas);
-  border: 3px solid var(--accent-primary);
+  border: 2.5px solid var(--accent-sage);
   border-radius: 50%;
-  height: 14px;
-  left: -36px;
+  height: 12px;
+  left: -33px;
   position: absolute;
-  top: 18px;
-  width: 14px;
+  top: 20px;
+  width: 12px;
 }
 
 .bullet-active {
   background: var(--accent-primary);
-  box-shadow: 0 0 10px rgba(223, 38, 106, 0.7);
+  border-color: var(--accent-primary);
 }
 
 .bullet-edu {
-  border-color: var(--accent-secondary);
+  border-color: var(--accent-sage);
 }
 
 .timeline-card {
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
-  padding: 24px 28px;
+  border-radius: 18px;
+  padding: 22px 26px;
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-
-  &:hover {
-    border-color: rgba(223, 38, 106, 0.35);
-    transform: translateY(-2px);
-  }
 }
 
 .card-header-row {
   align-items: flex-start;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   justify-content: space-between;
 }
 
 .item-role {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
   font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-weight: 600;
   margin: 0 0 4px;
 }
 
@@ -222,7 +213,7 @@ const splitTechs = (techString: string): string[] => {
   margin: 0;
 
   .q-icon {
-    color: var(--accent-primary);
+    color: var(--accent-sage);
   }
 
   strong {
@@ -231,23 +222,25 @@ const splitTechs = (techString: string): string[] => {
 }
 
 .time-badge {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   align-items: center;
   background: var(--bg-surface-high);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
   color: var(--text-secondary);
   display: inline-flex;
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.76rem;
+  font-weight: 500;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 4px 12px;
 }
 
 .time-current {
   background: var(--accent-primary-container);
-  border-color: rgba(223, 38, 106, 0.35);
+  border-color: var(--border-subtle);
   color: var(--accent-primary);
+  font-weight: 600;
 }
 
 .item-description {
@@ -264,29 +257,27 @@ const splitTechs = (techString: string): string[] => {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
-  padding-top: 14px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-hairline);
 }
 
 .tech-tag-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .tech-tag {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   background: var(--accent-secondary-container);
   border: 1px solid var(--accent-secondary-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   color: var(--accent-secondary-text);
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 2px 10px;
 }
 
 .empty-timeline {

@@ -49,7 +49,7 @@
                 class="eyebrow-thumb-icon"
               />
               <q-icon v-else :name="getTopicIcon(detail.topic.slug)" size="16px" class="eyebrow-icon" />
-              <span>TOPIC · {{ detail.topic.totalPosts }} {{ text.topicArticlesCount }}</span>
+              <span>{{ detail.topic.totalPosts }} {{ text.topicArticlesCount }}</span>
             </div>
             <span class="topic-slug-badge">/topics/{{ detail.topic.slug }}</span>
           </div>
@@ -438,7 +438,7 @@ onMounted(() => {
 
 .portfolio-content {
   margin: 0 auto;
-  max-width: 1140px;
+  max-width: 1360px;
   padding: 40px 32px 80px;
   box-sizing: border-box;
 }
@@ -488,7 +488,7 @@ onMounted(() => {
   box-shadow: var(--shadow-card);
 
   &.has-topic-cover {
-    border-color: rgba(223, 38, 106, 0.3);
+    border-color: var(--accent-sage);
   }
 
   .topic-detail-bg-cover {
@@ -538,7 +538,7 @@ onMounted(() => {
       height: 22px;
       border-radius: 4px;
       object-fit: cover;
-      border: 1px solid rgba(223, 38, 106, 0.4);
+      border: 1px solid var(--border-subtle);
     }
 
     .eyebrow-icon {
@@ -561,13 +561,13 @@ onMounted(() => {
   .topic-main-title {
     position: relative;
     z-index: 1;
-    font-family: var(--font-headline);
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 800;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+    font-weight: 600;
     color: var(--text-primary);
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    line-height: 1.18;
+    margin: 0 0 12px;
   }
 
   .topic-main-desc {
@@ -648,7 +648,6 @@ onMounted(() => {
 
     &:focus {
       border-color: var(--accent-primary);
-      box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.15);
     }
 
     &::placeholder {
@@ -727,7 +726,7 @@ onMounted(() => {
 
   &:hover {
     color: var(--text-primary);
-    border-color: rgba(223, 38, 106, 0.35);
+    border-color: var(--accent-sage);
   }
 
   &.active {
@@ -749,29 +748,18 @@ onMounted(() => {
 .article-card {
   display: flex;
   flex-direction: column;
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: rgba(223, 38, 106, 0.35);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card-hover);
-
-    .article-thumb-img {
-      transform: scale(1.03);
-    }
+    border-color: var(--accent-sage);
 
     .article-title .article-link {
-      color: var(--accent-primary);
-    }
-
-    .read-icon {
-      transform: translateX(4px);
-      color: var(--accent-primary);
+      color: var(--accent-sage);
     }
   }
 }
@@ -981,7 +969,7 @@ onMounted(() => {
   .reset-filters-btn {
     background: var(--accent-primary-container);
     color: var(--accent-primary);
-    border: 1px solid rgba(223, 38, 106, 0.3);
+    border: 1px solid var(--border-subtle);
     font-weight: 700;
   }
 }
@@ -1058,7 +1046,7 @@ onMounted(() => {
     height: 36px;
     border-radius: var(--radius-sm);
     background: var(--accent-primary-container);
-    border: 1px solid rgba(223, 38, 106, 0.2);
+    border: 1px solid var(--border-hairline);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1096,7 +1084,7 @@ onMounted(() => {
   }
 
   &:hover {
-    border-color: rgba(223, 38, 106, 0.3);
+    border-color: var(--accent-sage);
     transform: translateX(3px);
 
     .other-info h4 {
@@ -1130,7 +1118,7 @@ onMounted(() => {
     padding: 10px 20px;
     background: var(--accent-primary-container);
     color: var(--accent-primary);
-    border: 1px solid rgba(223, 38, 106, 0.3);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     font-weight: 700;
     text-decoration: none;

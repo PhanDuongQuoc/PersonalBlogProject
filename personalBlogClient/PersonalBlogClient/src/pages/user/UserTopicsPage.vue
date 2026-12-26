@@ -5,7 +5,7 @@
       <header class="topics-header-hero">
         <div class="category-pill-badge">
           <span class="green-dot"></span>
-          <span>{{ text.browseByCategory.toUpperCase() }}</span>
+          <span>{{ text.browseByCategory }}</span>
         </div>
 
         <h1 class="main-hero-title">{{ text.topicsCatalog }}</h1>
@@ -139,7 +139,7 @@
       <div v-else-if="errorMessage" class="load-state error-state">
         <q-icon name="fa-solid fa-circle-exclamation" size="40px" color="negative" />
         <p>{{ errorMessage }}</p>
-        <q-btn unelevated no-caps color="teal-5" label="Thử lại" @click="fetchTopics" />
+        <q-btn unelevated no-caps color="primary" label="Thử lại" @click="fetchTopics" />
       </div>
 
       <!-- 4. Topics Cards Grid / List -->
@@ -468,7 +468,7 @@ onMounted(() => {
 
 .portfolio-content {
   margin: 0 auto;
-  max-width: 1140px;
+  max-width: 1360px;
   padding: 40px 32px 80px;
   box-sizing: border-box;
 }
@@ -485,32 +485,28 @@ onMounted(() => {
     gap: 8px;
     padding: 5px 14px;
     background: var(--accent-primary-container);
-    border: 1px solid rgba(223, 38, 106, 0.25);
     border-radius: var(--radius-pill);
-    color: var(--accent-primary);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    color: var(--accent-sage);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
     margin-bottom: 14px;
 
     .green-dot {
       width: 6px;
       height: 6px;
-      background: var(--accent-primary);
+      background: var(--accent-sage);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-primary);
-      animation: pulse-glow 2s infinite;
     }
   }
 
   .main-hero-title {
-    font-family: var(--font-headline);
-    font-size: clamp(2rem, 4vw, 2.6rem);
-    font-weight: 800;
-    line-height: 1.15;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.18;
     color: var(--text-primary);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     margin: 0 0 10px;
   }
 
@@ -536,23 +532,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   padding: 14px 18px;
   box-shadow: var(--shadow-card);
-  transition: all 0.2s ease;
-
-  &:hover {
-    border-color: rgba(223, 38, 106, 0.3);
-  }
 
   .metric-icon-box {
     width: 40px;
     height: 40px;
     background: var(--accent-primary-container);
-    color: var(--accent-primary);
-    border-radius: var(--radius-md);
+    color: var(--accent-sage);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -564,20 +555,19 @@ onMounted(() => {
     flex-direction: column;
 
     .metric-number {
-      font-family: var(--font-mono);
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--text-primary);
       line-height: 1.1;
     }
 
     .metric-label {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 500;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
       margin-top: 2px;
     }
   }
@@ -626,7 +616,6 @@ onMounted(() => {
 
     &:focus {
       border-color: var(--accent-primary);
-      box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.15);
     }
 
     &::placeholder {
@@ -683,7 +672,7 @@ onMounted(() => {
     &.active {
       background: var(--accent-primary-container);
       color: var(--accent-primary);
-      border-color: rgba(223, 38, 106, 0.3);
+      border-color: var(--accent-sage);
     }
   }
 }
@@ -770,35 +759,22 @@ onMounted(() => {
 }
 
 .exact-topic-card {
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-top: 3px solid var(--accent-primary);
-  border-radius: var(--radius-lg);
-  padding: 22px 20px 18px;
+  border-radius: 18px;
+  padding: 20px 20px 18px;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s ease;
+  transition: border-color 0.2s ease;
   box-shadow: var(--shadow-card);
   overflow: hidden;
   position: relative;
 
   &:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-card-hover);
-    border-color: rgba(223, 38, 106, 0.35);
-    border-top-color: var(--accent-primary);
+    border-color: var(--accent-sage);
 
     .topic-item-title a {
-      color: var(--accent-primary);
-    }
-
-    .arrow-ico {
-      transform: translateX(4px);
-      color: var(--accent-primary);
-    }
-
-    .topic-banner-img {
-      transform: scale(1.05);
+      color: var(--accent-sage);
     }
   }
 }
@@ -834,14 +810,14 @@ onMounted(() => {
 .card-icon-square {
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   background: var(--accent-primary-container);
-  color: var(--accent-primary);
-  border: 1px solid rgba(223, 38, 106, 0.25);
+  color: var(--accent-sage);
+  border: 1px solid var(--border-hairline);
 
   &.has-thumb {
     padding: 0;
@@ -864,10 +840,10 @@ onMounted(() => {
   overflow: hidden;
 
   .topic-item-title {
-    font-family: var(--font-headline);
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.25;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.28;
     margin: 0;
 
     a {
@@ -1042,7 +1018,7 @@ onMounted(() => {
     align-items: center;
     padding: 5px 14px;
     background: var(--accent-primary-container);
-    border: 1px solid rgba(223, 38, 106, 0.25);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-pill);
     color: var(--accent-primary);
     font-family: var(--font-mono);
@@ -1093,7 +1069,7 @@ onMounted(() => {
 
     &:focus {
       border-color: var(--accent-primary);
-      box-shadow: 0 0 0 2px rgba(223, 38, 106, 0.2);
+      box-shadow: 0 0 0 2px var(--accent-primary-container);
     }
 
     &::placeholder {
@@ -1184,7 +1160,7 @@ onMounted(() => {
   .reset-filters-btn {
     background: var(--accent-primary-container);
     color: var(--accent-primary);
-    border: 1px solid rgba(223, 38, 106, 0.3);
+    border: 1px solid var(--border-subtle);
     font-weight: 700;
   }
 }

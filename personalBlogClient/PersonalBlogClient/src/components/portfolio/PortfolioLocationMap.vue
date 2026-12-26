@@ -59,15 +59,15 @@ const mapEmbedUrl =
 }
 
 .simple-map-container {
-  background: var(--bg-surface-low, #111827);
-  border: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
-  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  transition: border-color 0.25s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease;
 
   &:hover {
-    border-color: rgba(223, 38, 106, 0.35);
+    border-color: var(--border-subtle);
   }
 }
 
@@ -77,20 +77,20 @@ const mapEmbedUrl =
   justify-content: space-between;
   gap: 16px;
   padding: 14px 20px;
-  background: var(--bg-surface-low, #111827);
-  border-bottom: 1px solid var(--border-hairline, rgba(248, 250, 252, 0.08));
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
 
   .location-badge {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--text-primary, #f8fafc);
-    font-family: var(--font-headline, 'Plus Jakarta Sans', sans-serif);
+    color: var(--text-primary);
+    font-family: var(--font-body);
     font-size: 0.92rem;
     font-weight: 600;
 
     .loc-icon {
-      color: var(--accent-primary, #df266a);
+      color: var(--accent-sage);
       flex-shrink: 0;
     }
 
@@ -105,23 +105,21 @@ const mapEmbedUrl =
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: var(--font-headline, 'Plus Jakarta Sans', sans-serif);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--accent-primary, #df266a);
-    background: rgba(223, 38, 106, 0.1);
-    border: 1px solid rgba(223, 38, 106, 0.25);
+    color: var(--accent-primary);
+    background: var(--accent-primary-container);
+    border: 1px solid var(--border-hairline);
     padding: 6px 14px;
-    border-radius: 8px;
+    border-radius: var(--radius-pill);
     text-decoration: none;
     flex-shrink: 0;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.18s ease, color 0.18s ease;
 
     &:hover {
-      background: var(--accent-primary, #df266a);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(223, 38, 106, 0.3);
-      transform: translateY(-1px);
+      background: var(--accent-primary);
+      color: var(--accent-on-primary);
     }
   }
 }

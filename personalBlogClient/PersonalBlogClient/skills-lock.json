@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ui-design": {
+      "commit": "d16989d39fc6970169bdceb365acf541759ecfea",
+      "computedHash": "c9aafaecb69643d70595096a00148409a8551e710005b263aac88ae6024991c1",
+      "skillPath": "skills/frontend/ui-design/SKILL.md",
+      "source": "dmore/codex-claude-code-config-coding-agent-config-kit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

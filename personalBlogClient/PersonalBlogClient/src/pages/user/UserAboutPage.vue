@@ -15,8 +15,8 @@
         <div class="header-main-grid">
           <div class="header-text-block">
             <div class="eyebrow-tag">
-              <span class="pulse-dot"></span>
-              {{ text.aboutPageEyebrow }} · {{ aboutData.profile.role }}
+              <span class="eyebrow-dash"></span>
+              <span>{{ text.aboutPageEyebrow }}</span>
             </div>
             <h1 class="page-title">{{ aboutData.profile.name }}</h1>
             <p class="page-subtitle">{{ aboutData.profile.jobTitle || 'Fullstack Web Developer' }}</p>
@@ -138,7 +138,7 @@ onMounted(async () => {
 
 .portfolio-content {
   margin: 0 auto;
-  max-width: 1140px;
+  max-width: 1360px;
   padding: 0 32px;
 }
 
@@ -189,47 +189,39 @@ onMounted(async () => {
 
 .eyebrow-tag {
   align-items: center;
-  background: var(--accent-primary-container);
-  border: 1px solid rgba(223, 38, 106, 0.25);
-  border-radius: var(--radius-pill);
-  color: var(--accent-primary);
+  color: var(--accent-sage);
   display: inline-flex;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
   gap: 8px;
-  letter-spacing: 0.08em;
-  padding: 5px 14px;
-  text-transform: uppercase;
 }
 
-.pulse-dot {
-  background: var(--accent-primary);
-  border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent-primary);
+.eyebrow-dash {
+  width: 18px;
+  height: 1.5px;
+  background: var(--accent-sage);
+  border-radius: 2px;
   display: inline-block;
-  height: 6px;
-  width: 6px;
-  animation: pulse-glow 2s infinite;
 }
 
 .page-title {
-  font-family: var(--font-headline);
+  font-family: var(--font-serif);
   color: var(--text-primary);
-  font-size: clamp(2.4rem, 4vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  margin: 16px 0 8px;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin: 12px 0 8px;
 }
 
 .page-subtitle {
-  font-family: var(--font-headline);
-  color: var(--accent-primary);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--accent-sage);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 14px;
 }
 
 .page-lead {
@@ -241,9 +233,9 @@ onMounted(async () => {
 }
 
 .header-quick-card {
-  background: var(--bg-surface-low);
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -258,7 +250,7 @@ onMounted(async () => {
 }
 
 .meta-icon {
-  color: var(--accent-primary);
+  color: var(--accent-sage);
   flex-shrink: 0;
 }
 
@@ -268,12 +260,10 @@ onMounted(async () => {
 }
 
 .meta-content small {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--text-muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
 .meta-content strong,
@@ -287,29 +277,27 @@ onMounted(async () => {
 }
 
 .meta-content a:hover {
-  color: var(--accent-primary);
+  color: var(--accent-sage);
 }
 
 .quick-cv-btn {
-  font-family: var(--font-headline);
+  font-family: var(--font-body);
   align-items: center;
   background: var(--accent-primary);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   color: var(--accent-on-primary);
   display: inline-flex;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 600;
   gap: 8px;
   justify-content: center;
   margin-top: 6px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.18s ease;
 
   &:hover {
     background: var(--accent-primary-hover);
-    box-shadow: 0 6px 18px rgba(223, 38, 106, 0.3);
-    transform: translateY(-2px);
   }
 }
 
