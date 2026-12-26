@@ -542,6 +542,10 @@ body.portfolio-user-surface {
 /* Flush full-height mobile/iPad drawer dialog without Quasar 24px gap */
 .portfolio-mobile-drawer-dialog .q-dialog__inner {
   padding: 0 !important;
+
+  > * {
+    pointer-events: all;
+  }
 }
 
 .portfolio-layout {
