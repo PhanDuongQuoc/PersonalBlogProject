@@ -108,7 +108,7 @@ const mapEmbedUrl =
     font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--accent-primary);
+    color: var(--accent-secondary-text);
     background: var(--accent-primary-container);
     border: 1px solid var(--border-hairline);
     padding: 6px 14px;
@@ -127,14 +127,17 @@ const mapEmbedUrl =
 .map-frame {
   width: 100%;
   height: 380px;
-  background: #e5e7eb;
+  background: var(--bg-canvas);
   position: relative;
+  overflow: hidden;
 
   .google-map-iframe {
     width: 100%;
     height: 100%;
     display: block;
     border: none;
+    filter: var(--map-iframe-filter, none);
+    transition: filter 0.3s ease;
   }
 }
 

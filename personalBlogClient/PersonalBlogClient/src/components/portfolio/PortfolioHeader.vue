@@ -1,9 +1,10 @@
 <template>
   <header class="portfolio-header">
     <div class="portfolio-toolbar">
-      <!-- Monogram Brand (Matches reference PQ serif mark) -->
+      <!-- Editorial Brand Mark -->
       <router-link class="brand" to="/home" :aria-label="text.goTop">
-        <span class="brand-monogram">PQ</span>
+        <span class="brand-monogram">PDQ</span>
+        <span class="brand-subtitle">Portfolio</span>
       </router-link>
 
       <!-- Desktop Horizontal Navigation (Exact existing project routes) -->
@@ -305,15 +306,26 @@ onBeforeUnmount(() => {
 .brand {
   text-decoration: none;
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
+  gap: 7px;
+  white-space: nowrap;
 }
 
 .brand-monogram {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
+  line-height: 1;
+}
+
+.brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.01em;
   line-height: 1;
 }
 
