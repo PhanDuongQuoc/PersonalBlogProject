@@ -71,19 +71,24 @@
       <q-spinner color="primary" size="36px" />
       <p>{{ text.loading }}</p>
     </div>
+
+    <!-- Intro Video Welcome Modal (Auto-shows on fresh load / F5, replayable from Hero) -->
+    <portfolio-intro-video-modal />
   </q-page>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '@/boot/ApiGateway/axios';
 import PortfolioAboutSkillsBand from '@/components/portfolio/PortfolioAboutSkillsBand.vue';
 import PortfolioArticles from '@/components/portfolio/PortfolioArticles.vue';
 import PortfolioHero from '@/components/portfolio/PortfolioHero.vue';
+import PortfolioIntroVideoModal from '@/components/portfolio/PortfolioIntroVideoModal.vue';
 import PortfolioJourneyContactBand from '@/components/portfolio/PortfolioJourneyContactBand.vue';
 import PortfolioLocationMap from '@/components/portfolio/PortfolioLocationMap.vue';
 import PortfolioSectionTitle from '@/components/portfolio/PortfolioSectionTitle.vue';
+import { useIntroVideo } from '@/composables/useIntroVideo';
 import { usePortfolioLocale } from '@/composables/usePortfolioLocale';
 import type { PublicAboutResponse } from '@/types/public-about';
 import type { PublicLandingResponse } from '@/types/public-landing';
@@ -93,6 +98,12 @@ const aboutData = ref<PublicAboutResponse | null>(null);
 const errorMessage = ref('');
 const route = useRoute();
 const { text } = usePortfolioLocale();
+const { shouldAutoShow, openIntroVideo } = useIntroVideo();
+let isUnmounted = false;
+
+onBeforeUnmount(() => {
+  isUnmounted = true;
+});
 
 onMounted(async () => {
   const username = typeof route.query.username === 'string' ? route.query.username : undefined;
@@ -110,6 +121,11 @@ onMounted(async () => {
 
   if (aboutResult.status === 'fulfilled') {
     aboutData.value = aboutResult.value.data;
+  }
+
+  // Only open the intro video popup after all page data has finished loading
+  if (!isUnmounted && landing.value && shouldAutoShow()) {
+    openIntroVideo({ withSound: false });
   }
 });
 </script>

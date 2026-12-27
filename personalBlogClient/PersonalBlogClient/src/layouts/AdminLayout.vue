@@ -16,8 +16,8 @@
         <!-- Show Brand in Header when drawer is closed on desktop + Global Pill Search -->
         <div class="header-left-section">
           <router-link v-if="!leftDrawerOpen" to="/admin" class="brand gt-sm q-mr-md">
-            <span class="brand-monogram">PQ</span>
-            <span class="brand-suffix">Admin</span>
+            <span class="brand-monogram">PDQ</span>
+            <span class="brand-suffix">Portfolio</span>
           </router-link>
 
           <button
@@ -228,11 +228,11 @@
       class="admin-drawer"
     >
       <div class="drawer-shell">
-        <!-- Sidebar Brand Header (Matches mockup stacked PQ + Portfolio Admin) -->
+        <!-- Sidebar Brand Header -->
         <div class="drawer-header">
           <router-link to="/admin" class="drawer-brand-stack">
-            <span class="drawer-monogram">PQ</span>
-            <strong class="drawer-brand-title">Portfolio Admin</strong>
+            <span class="drawer-monogram">PDQ</span>
+            <strong class="drawer-brand-title">PDQ Portfolio</strong>
             <span class="drawer-brand-sub">Quản trị Blog & Portfolio</span>
           </router-link>
         </div>
@@ -764,9 +764,9 @@ async function handleLogout() {
 
   .drawer-monogram {
     font-family: var(--font-serif, Georgia, serif);
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 700;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.02em;
     color: var(--accent-primary, #274135);
     line-height: 1;
     margin-bottom: 6px;

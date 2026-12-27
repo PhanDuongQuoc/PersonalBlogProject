@@ -202,13 +202,6 @@
           </div>
         </section>
       </div>
-
-      <!-- 3. Stylized Google Map Frame Section (Below the Contact Form) -->
-      <section class="contact-map-section">
-        <portfolio-section-title :eyebrow="text.mapSectionEyebrow" :title="text.mapSectionTitle"
-          :description="text.mapSectionDesc" />
-        <portfolio-location-map :location-name="contactProfile.location" />
-      </section>
     </main>
 
     <portfolio-footer :email="contactProfile.email" />
@@ -222,8 +215,6 @@ import { useQuasar } from 'quasar';
 import api from '@/boot/ApiGateway/axios';
 import { publicContactService } from '@/services/public-contact.service';
 import PortfolioFooter from '@/components/portfolio/PortfolioFooter.vue';
-import PortfolioLocationMap from '@/components/portfolio/PortfolioLocationMap.vue';
-import PortfolioSectionTitle from '@/components/portfolio/PortfolioSectionTitle.vue';
 import { usePortfolioLocale } from '@/composables/usePortfolioLocale';
 import type { PublicLandingResponse } from '@/types/public-landing';
 
@@ -892,12 +883,6 @@ onMounted(() => {
       padding: 4px;
     }
   }
-}
-
-.contact-map-section {
-  margin-top: 64px;
-  padding-top: 48px;
-  border-top: 1px solid var(--border-hairline);
 }
 
 /* ==========================================================================

@@ -474,6 +474,7 @@ body.portfolio-light .pdq-ai-chat-widget {
 
   --glass-header-bg: rgba(246, 244, 239, 0.9);
   --glass-header-border: #e7e3d9;
+  --map-iframe-filter: saturate(0.92) contrast(0.98) brightness(1.01);
 }
 
 body.portfolio-user-surface.portfolio-light {
@@ -521,6 +522,7 @@ body:not(.portfolio-light) .pdq-ai-chat-widget {
 
   --glass-header-bg: rgba(19, 24, 22, 0.9);
   --glass-header-border: rgba(240, 238, 233, 0.09);
+  --map-iframe-filter: invert(92%) hue-rotate(180deg) brightness(0.9) contrast(0.92) saturate(0.75);
 }
 
 body.portfolio-user-surface:not(.portfolio-light) {
@@ -545,6 +547,17 @@ body.portfolio-user-surface {
 
   > * {
     pointer-events: all;
+  }
+}
+
+/* Editorial Intro Video Dialog sizing */
+.portfolio-intro-video-dialog .q-dialog__inner {
+  padding: 16px !important;
+
+  > div {
+    max-width: 760px !important;
+    border-radius: 24px !important;
+    overflow: hidden;
   }
 }
 
