@@ -76,12 +76,6 @@
         :experiences="aboutData.experiences"
         :educations="aboutData.educations"
       />
-
-      <!-- 6. Contact CTA -->
-      <about-cta
-        :email="aboutData.profile.email"
-        :cv-url="aboutData.profile.cvUrl"
-      />
     </main>
 
     <div v-else-if="errorMessage" class="load-state">
@@ -102,7 +96,6 @@
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import api from '@/boot/ApiGateway/axios';
-import AboutCta from '@/components/about/AboutCta.vue';
 import AboutSkills from '@/components/about/AboutSkills.vue';
 import AboutStats from '@/components/about/AboutStats.vue';
 import AboutStory from '@/components/about/AboutStory.vue';

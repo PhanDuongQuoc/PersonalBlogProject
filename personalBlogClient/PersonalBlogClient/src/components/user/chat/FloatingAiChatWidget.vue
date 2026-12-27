@@ -2,7 +2,7 @@
   <div class="pdq-ai-chat-widget">
     <!-- Proactive Greeting Speech Bubble -->
     <transition name="bubble-fade">
-      <div v-if="!isOpen && showGreeting" class="floating-greeting-bubble" @click="openChatFromGreeting">
+      <div v-if="!isOpen && !isIntroOpen && showGreeting" class="floating-greeting-bubble" @click="openChatFromGreeting">
         <button type="button" class="btn-close-greeting" title="Đóng lời chào" aria-label="Đóng lời chào"
           @click.stop="dismissGreeting">
           <q-icon name="fa-solid fa-xmark" size="11px" />
@@ -175,14 +175,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, nextTick, onMounted, onBeforeUnmount } from "vue";
+import { ref, reactive, nextTick, onMounted, onBeforeUnmount, watch } from "vue";
 import type { ChatMessage } from "@/types/ai-chat";
 import { aiChatService } from "@/services/ai-chat.service";
+import { useIntroVideo } from "@/composables/useIntroVideo";
 
+const { isIntroOpen } = useIntroVideo();
 const isOpen = ref(false);
 const isExpanded = ref(false);
 const isTyping = ref(false);
 const showGreeting = ref(false);
+let greetingDismissed = false;
 let greetingTimer: ReturnType<typeof setTimeout> | null = null;
 
 const inputMessage = ref("");
@@ -207,13 +210,29 @@ const handleEscapeKey = (event: KeyboardEvent) => {
   }
 };
 
-onMounted(() => {
-  window.addEventListener("keydown", handleEscapeKey);
+function scheduleGreeting(delayMs: number) {
+  if (greetingTimer) clearTimeout(greetingTimer);
   greetingTimer = setTimeout(() => {
-    if (!isOpen.value) {
+    if (!isOpen.value && !isIntroOpen.value && !greetingDismissed) {
       showGreeting.value = true;
     }
-  }, 1500);
+  }, delayMs);
+}
+
+watch(isIntroOpen, (open) => {
+  if (open) {
+    showGreeting.value = false;
+    if (greetingTimer) clearTimeout(greetingTimer);
+  } else if (!isOpen.value && !greetingDismissed) {
+    scheduleGreeting(1200);
+  }
+});
+
+onMounted(() => {
+  window.addEventListener("keydown", handleEscapeKey);
+  if (!isIntroOpen.value) {
+    scheduleGreeting(1500);
+  }
 });
 
 onBeforeUnmount(() => {
@@ -222,6 +241,7 @@ onBeforeUnmount(() => {
 });
 
 function openChatFromGreeting() {
+  greetingDismissed = true;
   showGreeting.value = false;
   isOpen.value = true;
   nextTick(() => {
@@ -231,6 +251,7 @@ function openChatFromGreeting() {
 }
 
 function dismissGreeting() {
+  greetingDismissed = true;
   showGreeting.value = false;
 }
 

@@ -57,6 +57,17 @@
             <q-icon name="fa-regular fa-envelope" size="13px" />
             <span>{{ text.sayHello }}</span>
           </router-link>
+
+          <button
+            type="button"
+            class="cta-video-btn"
+            @click="openIntroVideo({ withSound: true })"
+          >
+            <span class="video-play-dot">
+              <q-icon name="fa-solid fa-play" size="9px" />
+            </span>
+            <span>{{ heroText.watchIntro }}</span>
+          </button>
         </div>
 
         <!-- 3-Column Inline Metrics Strip (Real DB Stats) -->
@@ -113,15 +124,25 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { PublicLandingResponse } from '@/types/public-landing';
 import profilePortraitCutout from '@/assets/portfolio/profile-portrait-cutout-clean.png';
+import { useIntroVideo } from '@/composables/useIntroVideo';
 import { usePortfolioLocale } from '@/composables/usePortfolioLocale';
 
 const props = defineProps<Pick<PublicLandingResponse, 'profile' | 'stats'>>();
 const { locale, text } = usePortfolioLocale();
+const { openIntroVideo } = useIntroVideo();
 
 const heroText = computed(() =>
   locale.value === 'vi'
-    ? { greeting: 'Xin chào, mình là', role: props.profile.jobTitle || 'Fullstack Web Developer' }
-    : { greeting: "Hello, I'm", role: props.profile.jobTitle || 'Fullstack Web Developer' }
+    ? {
+        greeting: 'Xin chào, mình là',
+        role: props.profile.jobTitle || 'Fullstack Web Developer',
+        watchIntro: 'Video giới thiệu'
+      }
+    : {
+        greeting: "Hello, I'm",
+        role: props.profile.jobTitle || 'Fullstack Web Developer',
+        watchIntro: 'Watch intro'
+      }
 );
 
 const displayedRole = ref('');
@@ -366,6 +387,43 @@ watch(() => heroText.value.role, playTypewriter);
   &:hover {
     border-color: var(--accent-primary);
     background: var(--accent-primary-container);
+  }
+}
+
+.cta-video-btn {
+  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px 9px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary-container);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-secondary-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+
+  .video-play-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: var(--accent-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 1px;
+    transition: transform 0.18s ease;
+  }
+
+  &:hover {
+    border-color: var(--accent-primary);
+
+    .video-play-dot {
+      transform: scale(1.06);
+    }
   }
 }
 

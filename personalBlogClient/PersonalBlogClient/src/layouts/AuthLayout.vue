@@ -15,8 +15,8 @@
     <header class="auth-header">
       <div class="auth-header-container">
         <router-link to="/home" class="brand" aria-label="PDQ Portfolio">
-          <span class="brand-monogram">PQ</span>
-          <span class="brand-name">Phan Dương Quốc</span>
+          <span class="brand-monogram">PDQ</span>
+          <span class="brand-name">Portfolio</span>
         </router-link>
 
         <div class="auth-header-actions">
