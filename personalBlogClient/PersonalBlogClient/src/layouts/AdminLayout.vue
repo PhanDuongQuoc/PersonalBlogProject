@@ -230,10 +230,9 @@
       <div class="drawer-shell">
         <!-- Sidebar Brand Header -->
         <div class="drawer-header">
-          <router-link to="/admin" class="drawer-brand-stack">
+          <router-link to="/admin" class="drawer-brand-inline">
             <span class="drawer-monogram">PDQ</span>
-            <strong class="drawer-brand-title">PDQ Portfolio</strong>
-            <span class="drawer-brand-sub">Quản trị Blog & Portfolio</span>
+            <span class="drawer-brand-suffix">Portfolio</span>
           </router-link>
         </div>
 
@@ -756,35 +755,28 @@ async function handleLogout() {
   }
 }
 
-.drawer-brand-stack {
-  display: flex;
-  flex-direction: column;
+.drawer-brand-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
   text-decoration: none;
-  padding: 4px 2px;
+  white-space: nowrap;
 
   .drawer-monogram {
     font-family: var(--font-serif, Georgia, serif);
-    font-size: 1.75rem;
+    font-size: 1.42rem;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--accent-primary, #274135);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .drawer-brand-title {
-    font-family: var(--font-serif, Georgia, serif);
-    font-size: 1.05rem;
-    font-weight: 600;
     color: var(--text-primary, #1f2421);
-    line-height: 1.25;
+    line-height: 1;
   }
 
-  .drawer-brand-sub {
+  .drawer-brand-suffix {
     font-family: var(--font-body, sans-serif);
-    font-size: 0.76rem;
-    color: var(--text-muted, #7b847e);
-    margin-top: 2px;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--accent-sage, #4a6b5d);
+    line-height: 1;
   }
 }
 
@@ -1484,7 +1476,9 @@ async function handleLogout() {
 }
 
 .drawer-header {
-  padding: 20px 20px 10px;
+  min-height: 64px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-hairline, #e7e3d9);
   display: flex;
   align-items: center;
   flex-shrink: 0;
