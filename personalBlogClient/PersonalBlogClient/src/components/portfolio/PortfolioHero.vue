@@ -28,7 +28,7 @@
             <span class="role-italic">{{ displayedRole }}</span>
             <span class="typewriter-cursor" aria-hidden="true">|</span>
           </span>
-          <span v-if="profile.role" class="slogan-sep">|</span>
+          <span v-if="profile.role" class="slogan-sep" aria-hidden="true">·</span>
           <span v-if="profile.role" class="role-sub">{{ profile.role }}</span>
         </p>
 
@@ -559,13 +559,97 @@ watch(() => heroText.value.role, playTypewriter);
     min-height: auto;
   }
 
-  .portrait-frame {
-    width: min(265px, 76vw);
-    height: min(295px, 84vw);
+  .hero-container {
+    padding: 18px 18px 28px;
+    gap: 20px;
   }
 
+  .portrait-frame {
+    width: min(255px, 72vw);
+    height: min(285px, 80vw);
+  }
+
+  .hero-content {
+    padding: 4px 0 12px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.2rem, 9vw, 2.75rem);
+    margin-bottom: 10px;
+  }
+
+  .hero-slogan {
+    gap: 8px;
+    font-size: 1.12rem;
+    margin-bottom: 12px;
+  }
+
+  .hero-statement {
+    font-size: 0.94rem;
+    line-height: 1.62;
+    margin-bottom: 20px;
+  }
+
+  /* Mobile Balanced 2 + 1 Horizontal CTA Grid */
+  .hero-cta-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 22px;
+  }
+
+  .cta-primary-btn,
+  .cta-secondary-btn,
+  .cta-video-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .cta-video-btn {
+    grid-column: 1 / -1;
+    gap: 9px;
+  }
+
+  /* Mobile 3-Column Horizontal Stats Card */
   .hero-stats-strip {
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    padding: 14px 10px;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .stat-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .stat-icon {
+    color: var(--accent-sage);
+  }
+
+  .stat-text {
+    align-items: center;
+    gap: 2px;
+  }
+
+  .stat-num {
+    font-size: 1.05rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    line-height: 1.28;
   }
 
   .stat-divider {
